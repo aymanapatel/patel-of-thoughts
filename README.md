@@ -77,15 +77,15 @@ Your content here...
 
 ### Frontmatter Fields
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `title` | ✅ | string | Post title |
-| `description` | ✅ | string | Brief summary for SEO and listings |
-| `date` | ✅ | date | Publication date (ISO format) |
-| `tags` | ❌ | string[] | Array of tags for categorization |
-| `draft` | ❌ | boolean | Hide post in production (default: false) |
-| `updated` | ❌ | date | Last updated date |
-| `heroImage` | ❌ | string | Header image URL |
+| Field         | Required | Type     | Description                              |
+| ------------- | -------- | -------- | ---------------------------------------- |
+| `title`       | ✅       | string   | Post title                               |
+| `description` | ✅       | string   | Brief summary for SEO and listings       |
+| `date`        | ✅       | date     | Publication date (ISO format)            |
+| `tags`        | ❌       | string[] | Array of tags for categorization         |
+| `draft`       | ❌       | boolean  | Hide post in production (default: false) |
+| `updated`     | ❌       | date     | Last updated date                        |
+| `heroImage`   | ❌       | string   | Header image URL                         |
 
 ## 🎨 Using Components
 
@@ -106,6 +106,7 @@ Your text will wrap around the image on desktop and stack on mobile.
 ```
 
 **Props:**
+
 - `src` (required): Image URL
 - `alt` (required): Alt text
 - `side`: `"left"` or `"right"` (default: `"left"`)
@@ -129,6 +130,7 @@ Add several paragraphs here to see the sticky effect...
 ```
 
 **Props:**
+
 - `src` (required): Media URL
 - `alt` (required): Alt text
 - `type`: `"video"` or `"gif"` (default: `"video"`)
@@ -239,6 +241,7 @@ yourdomain.com {
 ### Other Platforms
 
 The static build works with any static hosting:
+
 - Netlify
 - Vercel
 - GitHub Pages
@@ -297,8 +300,6 @@ The blog includes two example posts:
 2. **Comprehensive Showcase** - All advanced features demonstrated
 
 View them after running `npm run dev`!
-
-
 
 ## 📄 License
 

@@ -19,8 +19,19 @@ interface Props {
   embed?: ProjectEmbed;
 }
 
-const { title, description, href, cover, tags = [], stack = [], role, year, github, live, embed } =
-  Astro.props;
+const {
+  title,
+  description,
+  href,
+  cover,
+  tags = [],
+  stack = [],
+  role,
+  year,
+  github,
+  live,
+  embed,
+} = Astro.props;
 ---
 
 <article class="portfolio-card">

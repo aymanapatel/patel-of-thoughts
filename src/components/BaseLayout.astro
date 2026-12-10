@@ -1,67 +1,71 @@
 ---
-import ThemeToggle from "./ThemeToggle";
-import CodeBlockWrapper from "./CodeBlockWrapper.astro";
-import PostHog from "./posthog.astro";
-import "../styles/global.css";
-import { profile } from "../data/profile";
-import crypto from "node:crypto";
+import ThemeToggle from './ThemeToggle';
+import CodeBlockWrapper from './CodeBlockWrapper.astro';
+import PostHog from './posthog.astro';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import crypto from 'node:crypto';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
-  navVariant?: "patel" | "me";
+  navVariant?: 'patel' | 'me';
 }
 
-const { title, description, image, navVariant = "patel" } = Astro.props;
-const site_title = navVariant === "me" ? "Ayman Patel" : "Patel of Thought";
-const site_label = navVariant === "me" ? "~/me" : "patel-of-thought";
-const site_href = navVariant === "me" ? "/me" : "/";
-const site_description = navVariant === "me"
-  ? "Staff Software Engineer. Building thoughtful systems, pragmatic platforms, and tools for people who ship."
-  : "Long-form engineering notes, pragmatic systems thinking, and video walkthroughs for people who ship.";
-const site_url = import.meta.env.PUBLIC_SITE_URL || "https://patelofthought.com";
-const default_og_image = "/favicon_21_9.png";
-const site_origin = site_url.replace(/\/$/, "");
+const { title, description, image, navVariant = 'patel' } = Astro.props;
+const site_title = navVariant === 'me' ? 'Ayman Patel' : 'Patel of Thought';
+const site_label = navVariant === 'me' ? '~/me' : 'patel-of-thought';
+const site_href = navVariant === 'me' ? '/me' : '/';
+const site_description =
+  navVariant === 'me'
+    ? 'Staff Software Engineer. Building thoughtful systems, pragmatic platforms, and tools for people who ship.'
+    : 'Long-form engineering notes, pragmatic systems thinking, and video walkthroughs for people who ship.';
+const site_url =
+  import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const default_og_image = '/favicon_21_9.png';
+const site_origin = site_url.replace(/\/$/, '');
 const preview_image = image || default_og_image;
 
 // Robust OG image cache busting: per-build random token
-const cb = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString("hex")}`;
-const preview_image_url = preview_image.startsWith("http")
-  ? `${preview_image}${preview_image.includes("?") ? "&" : "?"}cb=${cb}`
-  : `${site_origin}${preview_image}${preview_image.includes("?") ? "&" : "?"}cb=${cb}`;
+const cb = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
+const preview_image_url = preview_image.startsWith('http')
+  ? `${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`
+  : `${site_origin}${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`;
 
-const favicon_path = "/favicon.svg";
+const favicon_path = '/favicon.svg';
 
 // Avoid redundant titles when the page title already matches the site name
-const normalized_title = title?.trim() ?? "";
-const title_text = normalized_title && normalized_title.toLowerCase() !== site_title.toLowerCase()
-  ? `${normalized_title} | ${site_title}`
-  : site_title;
+const normalized_title = title?.trim() ?? '';
+const title_text =
+  normalized_title &&
+  normalized_title.toLowerCase() !== site_title.toLowerCase()
+    ? `${normalized_title} | ${site_title}`
+    : site_title;
 
 // Canonical URL for the current page (critical for LinkedIn / X card scraping)
-const canonical_path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical_path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical_url = `${site_origin}${canonical_path}`;
 
 const navLinks =
-  navVariant === "me"
+  navVariant === 'me'
     ? [
-        { label: "Blog", href: profile.links.blog, external: false },
-        { label: "Projects", href: "/me#projects", external: false },
+        { label: 'Blog', href: profile.links.blog, external: false },
+        { label: 'Projects', href: '/me#projects', external: false },
       ]
     : [
         {
-          label: "Me",
-          href: "/me",
+          label: 'Me',
+          href: '/me',
           external: false,
         },
         {
-          label: "Blog",
+          label: 'Blog',
           href: profile.links.blog,
           external: false,
         },
       ];
-navLinks.push({ label: "Feed", href: "/feed", external: false });
+navLinks.push({ label: 'Feed', href: '/feed', external: false });
 ---
 
 <!doctype html>

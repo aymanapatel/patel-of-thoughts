@@ -1,23 +1,23 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../components/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import PostRow from "../components/PostRow.astro";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import PostRow from '../components/PostRow.astro';
 
-const posts = (
-  await getCollection("posts", ({ data }) => !data.draft)
-).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 }
 
 function shortSlug(slug: string): string {
-  return slug.split("/").pop() || slug;
+  return slug.split('/').pop() || slug;
 }
 ---
 

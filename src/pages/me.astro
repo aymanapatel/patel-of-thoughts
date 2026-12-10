@@ -1,137 +1,137 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../components/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import TerminalIntroGuard from "../components/TerminalIntroGuard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import PostCard from "../components/PostCard.astro";
-import { profile } from "../data/profile";
-import { testimonials } from "../data/testimonials";
-import { whoamiLines } from "../data/whoami";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import TerminalIntroGuard from '../components/TerminalIntroGuard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { profile } from '../data/profile';
+import { testimonials } from '../data/testimonials';
+import { whoamiLines } from '../data/whoami';
 
 const projects = (
-  await getCollection("projects", ({ data }) => !data.draft)
+  await getCollection('projects', ({ data }) => !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const featuredProjects = projects.filter((project) => project.data.showcase);
 const otherProjects = projects.filter((project) => !project.data.showcase);
 
 const showcasePosts = (
-  await getCollection("posts", ({ data }) => !data.draft && data.showcase)
+  await getCollection('posts', ({ data }) => !data.draft && data.showcase)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 }
 
 function shortSlug(slug: string): string {
-  return slug.split("/").pop() || slug;
+  return slug.split('/').pop() || slug;
 }
 
 const techStack = [
   {
-    name: "Frontend",
+    name: 'Frontend',
     items: [
-      { label: "React", icon: "react" },
-      { label: "TypeScript", icon: "typescript" },
-      { label: "Redux Toolkit", icon: "redux" },
-      { label: "RTK Query", icon: "redux" },
-      { label: "Next.js", icon: "nextjs" },
-      { label: "Vite", icon: "vitejs" },
-      { label: "Webpack", icon: "webpack" },
-      { label: "Module Federation", icon: "webpack" },
-      { label: "Figma", icon: "figma" },
+      { label: 'React', icon: 'react' },
+      { label: 'TypeScript', icon: 'typescript' },
+      { label: 'Redux Toolkit', icon: 'redux' },
+      { label: 'RTK Query', icon: 'redux' },
+      { label: 'Next.js', icon: 'nextjs' },
+      { label: 'Vite', icon: 'vitejs' },
+      { label: 'Webpack', icon: 'webpack' },
+      { label: 'Module Federation', icon: 'webpack' },
+      { label: 'Figma', icon: 'figma' },
     ],
   },
   {
-    name: "Backend",
+    name: 'Backend',
     items: [
-      { label: "Spring", icon: "spring" },
-      { label: "Spring Data JPA", icon: "spring" },
-      { label: "Hibernate", icon: "hibernate" },
-      { label: "Java", icon: "java" },
-      { label: "Python", icon: "python" },
-      { label: "Go", icon: "go" },
-      { label: "FastAPI", icon: "fastapi" },
-      { label: "Django", icon: "django" },
-      { label: "Quarkus", icon: "quarkus" },
-      { label: "REST APIs", icon: null },
-      { label: "Microservices", icon: null },
-      { label: "Event Sourcing", icon: null },
-      { label: "CQRS", icon: null },
+      { label: 'Spring', icon: 'spring' },
+      { label: 'Spring Data JPA', icon: 'spring' },
+      { label: 'Hibernate', icon: 'hibernate' },
+      { label: 'Java', icon: 'java' },
+      { label: 'Python', icon: 'python' },
+      { label: 'Go', icon: 'go' },
+      { label: 'FastAPI', icon: 'fastapi' },
+      { label: 'Django', icon: 'django' },
+      { label: 'Quarkus', icon: 'quarkus' },
+      { label: 'REST APIs', icon: null },
+      { label: 'Microservices', icon: null },
+      { label: 'Event Sourcing', icon: null },
+      { label: 'CQRS', icon: null },
     ],
   },
   {
-    name: "Databases & Events",
+    name: 'Databases & Events',
     items: [
-      { label: "PostgreSQL", icon: "postgresql" },
-      { label: "Oracle", icon: "oracle" },
-      { label: "MongoDB", icon: "mongodb" },
-      { label: "Redis", icon: "redis" },
-      { label: "Kafka", icon: "apachekafka" },
-      { label: "RabbitMQ", icon: "rabbitmq" },
-      { label: "Debezium", icon: null },
-      { label: "CDC", icon: null },
+      { label: 'PostgreSQL', icon: 'postgresql' },
+      { label: 'Oracle', icon: 'oracle' },
+      { label: 'MongoDB', icon: 'mongodb' },
+      { label: 'Redis', icon: 'redis' },
+      { label: 'Kafka', icon: 'apachekafka' },
+      { label: 'RabbitMQ', icon: 'rabbitmq' },
+      { label: 'Debezium', icon: null },
+      { label: 'CDC', icon: null },
     ],
   },
   {
-    name: "Cloud & DevOps",
+    name: 'Cloud & DevOps',
     items: [
-      { label: "AWS", icon: null },
-      { label: "Docker", icon: "docker" },
-      { label: "Kubernetes", icon: "kubernetes" },
-      { label: "Terraform", icon: "terraform" },
-      { label: "Localstack", icon: null },
-      { label: "Jenkins", icon: "jenkins" },
-      { label: "Gradle", icon: "gradle" },
+      { label: 'AWS', icon: null },
+      { label: 'Docker', icon: 'docker' },
+      { label: 'Kubernetes', icon: 'kubernetes' },
+      { label: 'Terraform', icon: 'terraform' },
+      { label: 'Localstack', icon: null },
+      { label: 'Jenkins', icon: 'jenkins' },
+      { label: 'Gradle', icon: 'gradle' },
     ],
   },
   {
-    name: "AI / ML",
+    name: 'AI / ML',
     items: [
-      { label: "PyTorch", icon: "pytorch" },
-      { label: "LLM APIs", icon: null },
-      { label: "Langchain", icon: null },
-      { label: "Llamaindex", icon: null },
-      { label: "Chroma", icon: null },
-      { label: "RAG", icon: null },
-      { label: "Vector Databases", icon: null },
-      { label: "Transformers", icon: null },
-      { label: "LoRA", icon: null },
-      { label: "Pandas", icon: "pandas" },
-      { label: "DuckDB", icon: "duckdb" },
-      { label: "Parquet", icon: null },
+      { label: 'PyTorch', icon: 'pytorch' },
+      { label: 'LLM APIs', icon: null },
+      { label: 'Langchain', icon: null },
+      { label: 'Llamaindex', icon: null },
+      { label: 'Chroma', icon: null },
+      { label: 'RAG', icon: null },
+      { label: 'Vector Databases', icon: null },
+      { label: 'Transformers', icon: null },
+      { label: 'LoRA', icon: null },
+      { label: 'Pandas', icon: 'pandas' },
+      { label: 'DuckDB', icon: 'duckdb' },
+      { label: 'Parquet', icon: null },
     ],
   },
   {
-    name: "Observability & Testing",
+    name: 'Observability & Testing',
     items: [
-      { label: "Grafana", icon: "grafana" },
-      { label: "Prometheus", icon: "prometheus" },
-      { label: "Splunk", icon: null },
-      { label: "Dynatrace", icon: "dynatrace" },
-      { label: "OpenTelemetry", icon: "opentelemetry" },
-      { label: "eBPF", icon: null },
-      { label: "JUnit", icon: "junit" },
-      { label: "Jest", icon: null },
-      { label: "RTL", icon: "react" },
-      { label: "Cypress", icon: null },
-      { label: "Playwright", icon: "playwright" },
-      { label: "Testcontainers", icon: null },
+      { label: 'Grafana', icon: 'grafana' },
+      { label: 'Prometheus', icon: 'prometheus' },
+      { label: 'Splunk', icon: null },
+      { label: 'Dynatrace', icon: 'dynatrace' },
+      { label: 'OpenTelemetry', icon: 'opentelemetry' },
+      { label: 'eBPF', icon: null },
+      { label: 'JUnit', icon: 'junit' },
+      { label: 'Jest', icon: null },
+      { label: 'RTL', icon: 'react' },
+      { label: 'Cypress', icon: null },
+      { label: 'Playwright', icon: 'playwright' },
+      { label: 'Testcontainers', icon: null },
     ],
   },
   {
-    name: "Workflow tools, Product Analytics and CDNs",
+    name: 'Workflow tools, Product Analytics and CDNs',
     items: [
-      { label: "Camunda", icon: null },
+      { label: 'Camunda', icon: null },
 
-      { label: "Mixpanel", icon: null },
-      { label: "Cloudflare", icon: "cloudflare" },
-      { label: "Akamai", icon: null },
-      { label: "Posthog", icon: null },
+      { label: 'Mixpanel', icon: null },
+      { label: 'Cloudflare', icon: 'cloudflare' },
+      { label: 'Akamai', icon: null },
+      { label: 'Posthog', icon: null },
     ],
   },
 ];

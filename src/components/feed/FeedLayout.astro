@@ -3,9 +3,14 @@ import BaseLayout from '../BaseLayout.astro';
 import Icon from './Icon.astro';
 import '../../styles/feed.css';
 import posts from '../../data/linkedin/posts.json';
-interface Props { title: string; active: 'posts' | 'about' }
+interface Props {
+  title: string;
+  active: 'posts' | 'about';
+}
 const { title, active } = Astro.props;
-const linkCount = posts.filter(post => post.links.length || /https?:\/\//.test(post.text)).length;
+const linkCount = posts.filter(
+  (post) => post.links.length || /https?:\/\//.test(post.text),
+).length;
 ---
 <BaseLayout
   title={title}

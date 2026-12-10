@@ -372,7 +372,11 @@
 }
 
 .feed-entry:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  border-color: color-mix(
+    in srgb,
+    var(--color-accent) 45%,
+    var(--color-border)
+  );
 }
 
 .entry-meta {
@@ -412,7 +416,11 @@
 .reader-shell .entry-text a {
   color: var(--color-accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--color-accent) 40%,
+    transparent
+  );
   text-underline-offset: 3px;
 }
 

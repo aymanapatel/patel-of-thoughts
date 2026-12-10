@@ -1,18 +1,18 @@
 ---
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import BaseLayout from "../../components/BaseLayout.astro";
-import TableOfContentsSidebar from "../../components/TableOfContentsSidebar.astro";
-import ReadingProgress from "../../components/ReadingProgress";
-import "../../../src/styles/prose.css";
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import TableOfContentsSidebar from '../../components/TableOfContentsSidebar.astro';
+import ReadingProgress from '../../components/ReadingProgress';
+import '../../../src/styles/prose.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => {
+  const posts = await getCollection('posts', ({ data }) => {
     return !data.draft;
   });
   return posts.map((post) => {
     // Strip folder structure from slug, keep only filename
-    const slug = post.slug.split("/").pop() || post.slug;
+    const slug = post.slug.split('/').pop() || post.slug;
     return {
       params: { slug },
       props: { post },
@@ -21,23 +21,24 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  post: CollectionEntry<"posts">;
+  post: CollectionEntry<'posts'>;
 }
 
 const { post } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await post.render();
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
 }
 
-const site_url = import.meta.env.PUBLIC_SITE_URL || "https://patelofthought.com";
-const site_origin = site_url.replace(/\/$/, "");
-const ogSlug = post.slug.split("/").pop() || post.slug;
+const site_url =
+  import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const site_origin = site_url.replace(/\/$/, '');
+const ogSlug = post.slug.split('/').pop() || post.slug;
 const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
 ---
 

@@ -1,22 +1,22 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../components/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import PostRow from "../components/PostRow.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import TerminalIntroGuard from "../components/TerminalIntroGuard.astro";
-import { profile } from "../data/profile";
-import { testimonials } from "../data/testimonials";
-import { whoamiLines } from "../data/whoami";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import PostRow from '../components/PostRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TerminalIntroGuard from '../components/TerminalIntroGuard.astro';
+import { profile } from '../data/profile';
+import { testimonials } from '../data/testimonials';
+import { whoamiLines } from '../data/whoami';
 
-const posts = (
-  await getCollection("posts", ({ data }) => !data.draft)
-).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 
 const latestPosts = posts.slice(0, 6);
 
 const projects = (
-  await getCollection("projects", ({ data }) => !data.draft)
+  await getCollection('projects', ({ data }) => !data.draft)
 ).sort(
   (a, b) =>
     Number(b.data.showcase) - Number(a.data.showcase) ||
@@ -24,22 +24,23 @@ const projects = (
 );
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 }
 
 function shortSlug(slug: string): string {
-  return slug.split("/").pop() || slug;
+  return slug.split('/').pop() || slug;
 }
 
 const terminalLines = [whoamiLines[0], whoamiLines[3], whoamiLines[4]];
-const statusLine = whoamiLines.find((line) => line.tag === "status");
+const statusLine = whoamiLines.find((line) => line.tag === 'status');
 const aboutLines = whoamiLines.slice(1, 6);
 const testimonial = testimonials[0];
-const testimonialQuote = testimonial.quote.split(". ").slice(0, 2).join(". ") + ".";
+const testimonialQuote =
+  testimonial.quote.split('. ').slice(0, 2).join('. ') + '.';
 ---
 
 <BaseLayout

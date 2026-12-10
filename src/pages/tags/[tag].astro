@@ -1,11 +1,11 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../../components/BaseLayout.astro";
-import Section from "../../components/Section.astro";
-import PostRow from "../../components/PostRow.astro";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import PostRow from '../../components/PostRow.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => {
+  const posts = await getCollection('posts', ({ data }) => {
     return !data.draft;
   });
 
@@ -33,10 +33,10 @@ const sortedPosts = posts.sort(
 );
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 }
 ---

@@ -26,11 +26,11 @@ const TIMING = {
 };
 
 function storageKey(terminal: HTMLElement): string {
-  return `terminal-intro-played:${terminal.dataset.terminal || "default"}`;
+  return `terminal-intro-played:${terminal.dataset.terminal || 'default'}`;
 }
 
 function textOf(step: HTMLElement): HTMLElement {
-  return step.querySelector<HTMLElement>("[data-type-text]") ?? step;
+  return step.querySelector<HTMLElement>('[data-type-text]') ?? step;
 }
 
 function sharedPrefixLength(a: string, b: string): number {
@@ -43,70 +43,82 @@ function estimate(steps: HTMLElement[]): number {
   let total = START_DELAY;
   for (const step of steps) {
     const target = textOf(step);
-    const length = (target.textContent ?? "").length;
+    const length = (target.textContent ?? '').length;
     const kind = step.dataset.step;
-    if (kind === "print") {
-      total += Math.ceil(length / TIMING.print.chars) * TIMING.print.tick + TIMING.print.after;
-    } else if (kind === "command") {
+    if (kind === 'print') {
+      total +=
+        Math.ceil(length / TIMING.print.chars) * TIMING.print.tick +
+        TIMING.print.after;
+    } else if (kind === 'command') {
       const typo = target.dataset.typo;
       let keys = length;
       let extra = 0;
       if (typo) {
-        const prefix = sharedPrefixLength(typo, target.textContent ?? "");
+        const prefix = sharedPrefixLength(typo, target.textContent ?? '');
         keys = typo.length + (length - prefix);
-        extra = TIMING.typoPause + (typo.length - prefix) * TIMING.backspaceTick;
+        extra =
+          TIMING.typoPause + (typo.length - prefix) * TIMING.backspaceTick;
       }
-      total += TIMING.command.before + keys * TIMING.command.tick + extra + TIMING.command.after;
-    } else if (kind === "output") {
-      total += Math.ceil(length / TIMING.output.chars) * TIMING.output.tick + TIMING.output.after;
-    } else if (kind === "reveal") {
-      total += TIMING.reveal.base + step.children.length * TIMING.reveal.perChild;
+      total +=
+        TIMING.command.before +
+        keys * TIMING.command.tick +
+        extra +
+        TIMING.command.after;
+    } else if (kind === 'output') {
+      total +=
+        Math.ceil(length / TIMING.output.chars) * TIMING.output.tick +
+        TIMING.output.after;
+    } else if (kind === 'reveal') {
+      total +=
+        TIMING.reveal.base + step.children.length * TIMING.reveal.perChild;
     }
   }
   return total;
 }
 
 function play(terminal: HTMLElement) {
-  terminal.setAttribute("data-anim", "running");
+  terminal.setAttribute('data-anim', 'running');
 
-  const steps = Array.from(terminal.querySelectorAll<HTMLElement>("[data-step]"));
+  const steps = Array.from(
+    terminal.querySelectorAll<HTMLElement>('[data-step]'),
+  );
   const typed: { target: HTMLElement; text: string }[] = [];
   let skipped = false;
 
   const budget = Number(terminal.dataset.animBudget) || 0;
   const scale = budget > 0 ? Math.min(1, budget / estimate(steps)) : 1;
-  terminal.style.setProperty("--tt-scale", String(scale));
+  terminal.style.setProperty('--tt-scale', String(scale));
   const wait = (ms: number) => sleep(ms * scale);
 
   const finish = () => {
-    if (terminal.getAttribute("data-anim") === null) return;
+    if (terminal.getAttribute('data-anim') === null) return;
     skipped = true;
     typed.forEach(({ target, text }) => {
       target.textContent = text;
     });
-    steps.forEach((step) => step.classList.add("is-shown"));
-    terminal.removeAttribute("data-anim");
-    terminal.style.removeProperty("--tt-scale");
-    terminal.removeEventListener("click", finish);
+    steps.forEach((step) => step.classList.add('is-shown'));
+    terminal.removeAttribute('data-anim');
+    terminal.style.removeProperty('--tt-scale');
+    terminal.removeEventListener('click', finish);
     try {
-      sessionStorage.setItem(storageKey(terminal), "1");
+      sessionStorage.setItem(storageKey(terminal), '1');
     } catch {
       // Storage can be unavailable in private modes; replaying is harmless.
     }
   };
 
-  terminal.addEventListener("click", finish);
+  terminal.addEventListener('click', finish);
 
   // Splits the target into typed text, a caret, and the untyped remainder.
   const prepare = (target: HTMLElement) => {
-    const text = target.textContent ?? "";
+    const text = target.textContent ?? '';
     typed.push({ target, text });
-    const done = document.createElement("span");
-    const caret = document.createElement("span");
-    const rest = document.createElement("span");
-    caret.className = "tt-caret";
-    caret.setAttribute("aria-hidden", "true");
-    rest.className = "tt-rest";
+    const done = document.createElement('span');
+    const caret = document.createElement('span');
+    const rest = document.createElement('span');
+    caret.className = 'tt-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    rest.className = 'tt-rest';
     rest.textContent = text;
     target.replaceChildren(done, caret, rest);
     return { text, done, rest };
@@ -137,27 +149,49 @@ function play(terminal: HTMLElement) {
     return !skipped;
   };
 
-  const type = async (target: HTMLElement, charsPerTick: number, tickMs: number) => {
+  const type = async (
+    target: HTMLElement,
+    charsPerTick: number,
+    tickMs: number,
+  ) => {
     const { text, done, rest } = prepare(target);
-    const ok = await advance(text, 0, text.length, charsPerTick, tickMs, (shown) => {
-      done.textContent = shown;
-      rest.textContent = text.slice(shown.length);
-    });
+    const ok = await advance(
+      text,
+      0,
+      text.length,
+      charsPerTick,
+      tickMs,
+      (shown) => {
+        done.textContent = shown;
+        rest.textContent = text.slice(shown.length);
+      },
+    );
     if (ok) target.textContent = text;
   };
 
   const typeWithTypo = async (target: HTMLElement, typo: string) => {
     const { text, done, rest } = prepare(target);
     const prefix = sharedPrefixLength(typo, text);
-    rest.textContent = "";
+    rest.textContent = '';
     const show = (shown: string) => {
       done.textContent = shown;
     };
-    if (!(await advance(typo, 0, typo.length, 1, TIMING.command.tick, show))) return;
+    if (!(await advance(typo, 0, typo.length, 1, TIMING.command.tick, show)))
+      return;
     await wait(TIMING.typoPause);
     if (skipped) return;
-    if (!(await advance(typo, typo.length, prefix, 1, TIMING.backspaceTick, show))) return;
-    const ok = await advance(text, prefix, text.length, 1, TIMING.command.tick, show);
+    if (
+      !(await advance(typo, typo.length, prefix, 1, TIMING.backspaceTick, show))
+    )
+      return;
+    const ok = await advance(
+      text,
+      prefix,
+      text.length,
+      1,
+      TIMING.command.tick,
+      show,
+    );
     if (ok) target.textContent = text;
   };
 
@@ -165,27 +199,29 @@ function play(terminal: HTMLElement) {
     await wait(START_DELAY);
     for (const step of steps) {
       if (skipped) return;
-      step.classList.add("is-shown");
+      step.classList.add('is-shown');
       const kind = step.dataset.step;
       const target = textOf(step);
 
-      if (kind === "print") {
+      if (kind === 'print') {
         await type(target, TIMING.print.chars, TIMING.print.tick);
         await wait(TIMING.print.after);
-      } else if (kind === "command") {
+      } else if (kind === 'command') {
         await wait(TIMING.command.before);
         const typo = target.dataset.typo;
         if (typo) await typeWithTypo(target, typo);
         else await type(target, TIMING.command.chars, TIMING.command.tick);
         await wait(TIMING.command.after);
-      } else if (kind === "output") {
+      } else if (kind === 'output') {
         await type(target, TIMING.output.chars, TIMING.output.tick);
         await wait(TIMING.output.after);
-      } else if (kind === "reveal") {
+      } else if (kind === 'reveal') {
         Array.from(step.children).forEach((child, i) => {
-          (child as HTMLElement).style.setProperty("--i", String(i));
+          (child as HTMLElement).style.setProperty('--i', String(i));
         });
-        await wait(TIMING.reveal.base + step.children.length * TIMING.reveal.perChild);
+        await wait(
+          TIMING.reveal.base + step.children.length * TIMING.reveal.perChild,
+        );
       }
     }
     finish();

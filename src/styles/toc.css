@@ -143,8 +143,7 @@
 }
 
 .toc-toggle:focus-visible {
-  box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--color-accent) 25%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 25%, transparent);
 }
 
 .toc-toggle-icon {
@@ -180,8 +179,7 @@
     width: min(92vw, 420px);
     max-height: 60vh;
     overflow: auto;
-    box-shadow: 0 10px 40px
-      color-mix(in srgb, var(--color-bg) 25%, transparent);
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--color-bg) 25%, transparent);
   }
 
   .toc-panel {
@@ -191,8 +189,7 @@
   .toc-toggle-floating {
     position: static;
     transform: none;
-    box-shadow: 0 8px 30px
-      color-mix(in srgb, var(--color-bg) 35%, transparent);
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--color-bg) 35%, transparent);
   }
 
   .toc-shell.toc-out-of-view .toc-toggle-floating {

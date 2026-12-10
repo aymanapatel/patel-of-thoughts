@@ -5,16 +5,13 @@ import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-    integrations: [
-        mdx(),
-        react()
-    ],
-    markdown: {
-        syntaxHighlight: 'shiki',
-        shikiConfig: {
-            theme: 'github-dark',
-        },
-        remarkPlugins: [remarkReadingTime],
+  integrations: [mdx(), react()],
+  markdown: {
+    syntaxHighlight: 'shiki',
+    shikiConfig: {
+      theme: 'github-dark',
     },
-    output: 'static',
+    remarkPlugins: [remarkReadingTime],
+  },
+  output: 'static',
 });

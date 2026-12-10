@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import '../../styles/feed.css';
+import posts from '../../data/linkedin/posts.json';
+interface Props { title: string; active: 'posts' | 'about' }
+const { title, active } = Astro.props;
+const origin = import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const linkCount = posts.filter(post => post.links.length || /https?:\/\//.test(post.text)).length;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Patel of Thought</title>
+    <meta name="description" content="Ayman Patel’s personal feed. Short posts, useful links, things built, and lessons learned." />
+    <link rel="canonical" href={new URL(Astro.url.pathname, origin)} />
+    <link rel="alternate" type="application/rss+xml" title="Patel of Thought — Posts & links" href="/feed/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#202822" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="reader-shell">
+      <aside class="reader-sidebar" aria-label="Feed navigation">
+        <a class="reader-brand" href="/feed"><span class="reader-mark"><Icon name="rss" size={23} /></span><span>Patel of<br /><strong>Thought.</strong></span></a>
+        <p class="reader-tagline">A notebook in public.</p>
+        <div class="reader-nav-label">YOUR NEXT READ</div>
+        <nav class="reader-nav" aria-label="Main navigation">
+          <a href="/feed" class:list={{ selected: active === 'posts' }} aria-current={active === 'posts' ? 'page' : undefined}><Icon name="posts" size={18} /><span>Posts & links</span><small>{posts.length}</small></a>
+          <a href="/feed/about" class:list={{ selected: active === 'about' }} aria-current={active === 'about' ? 'page' : undefined}><Icon name="user" size={18} /><span>About the author</span></a>
+          <a href="/blog"><Icon name="briefcase" size={18} /><span>Long-form writing</span><span aria-hidden="true">↗</span></a>
+        </nav>
+        <section class="reader-subscribe">
+          <Icon name="rss" size={20} /><h2>A quieter way to keep up.</h2><p>New ideas, straight to your reader. At your own pace.</p><a href="/feed/rss.xml">Subscribe via RSS <Icon name="arrow" size={16} /></a>
+        </section>
+        <div class="reader-sidebar-bottom"><p>{posts.length} entries. {linkCount} with links.<br />One curious engineer.</p><a href="/me">Ayman Patel’s portfolio <Icon name="external" size={13} /></a><a href="/">Back to the main site <Icon name="arrow" size={14} /></a></div>
+      </aside>
+      <div class="reader-body">
+        <header class="reader-topbar"><a href="/">patelofthought.com</a><span class="reader-topbar-note">Independent words. Open web.</span><a class="reader-rss-link" href="/feed/rss.xml"><Icon name="rss" size={15} /> RSS feed</a></header>
+        <main id="content" class="reader-main"><slot /></main>
+        <footer class="reader-footer"><span>Written by Ayman Patel.</span><div><a href="/feed/rss.xml">RSS</a><a href="/feed/posts.json">JSON</a><a href="/me">Elsewhere ↗</a></div></footer>
+      </div>
+    </div>
+  </body>
+</html>

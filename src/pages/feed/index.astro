@@ -1,0 +1,9 @@
+---
+import Layout from '../../components/feed/FeedLayout.astro';
+import PostsFeed from '../../components/feed/PostsFeed';
+import posts from '../../data/linkedin/posts.json';
+---
+<Layout title="Posts & links" active="posts">
+  <PostsFeed posts={posts} client:load />
+  <noscript><p class="feed-end">Enable JavaScript to search, filter, and load more entries, or <a href="/feed/rss.xml">read the complete RSS feed</a>.</p></noscript>
+</Layout>

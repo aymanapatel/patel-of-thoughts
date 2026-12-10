@@ -1,7 +1,4 @@
 ---
-import Layout from '../../components/linkedin/LinkedInLayout.astro';
-import PostsFeed from '../../components/linkedin/PostsFeed';
-import profile from '../../data/linkedin/profile.json';
-import posts from '../../data/linkedin/posts.json';
+import LegacyRedirect from '../../components/feed/LegacyRedirect.astro';
 ---
-<Layout title="Posts" active="posts"><PostsFeed posts={posts} name={profile.name} photo={profile.photo} headline={profile.headline} client:load/><noscript><div class="li-card li-empty">Enable JavaScript to search, filter, save, and load more posts. <a href="/linkedin/posts.json">Download the complete post archive as JSON</a>.</div></noscript></Layout>
+<LegacyRedirect to="/feed" />

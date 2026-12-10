@@ -308,14 +308,18 @@ MIT - Use this however you'd like!
 
 Built with ❤️ using Astro, MDX, and React.
 
-## LinkedIn archive
+## Personal feed
 
-- `/linkedin` opens `/linkedin/profile`, with the captured About, experience, five education entries, 56 skills, 14 certifications, and seven publicly displayed recommendations.
-- `/linkedin/posts` contains 204 captured posts, with full-text search, media filters, sorting, full post text, and pagination.
-- `/linkedin/posts.json` provides the normalized post archive.
+- `/feed` is a personal feed reader with full posts, destination links, photos, search, media filters, and chronological sorting.
+- `/feed/about` presents the author’s background in an editorial layout.
+- `/feed/rss.xml` contains all 204 entries with full text and locally hosted images. Publication dates are included only when an exact date was captured.
+- `/feed/posts.json` provides the normalized post archive.
+- Previous `/linkedin`, `/linkedin/posts`, and `/linkedin/profile` links redirect to the corresponding feed pages, preserving search queries and post anchors. `/linkedin/posts.json` remains available for compatibility.
 
-The snapshot was captured on 9 December 2026 through the signed-in browser, scrolling the activity feed back seven years until it stopped growing. Data lives in `src/data/linkedin/`; 245 locally saved profile, organization, and post images live in `public/images/linkedin/`. One source image returned 404 and was omitted. Video playback stays on LinkedIn. Dates that LinkedIn only exposed relatively remain relative to the capture date. For 36 posts, original permalinks were available; other source links open the profile’s activity feed. Counts are snapshots. This is an independent personal archive.
+The site uses Patel of Thought’s own feed-reader branding. LinkedIn appears only as a source or external destination. Site navigation calls this section “Feed.”
 
-`scripts/import-linkedin.py` normalizes saved Ardia captures and optionally downloads their images. Run `python3 scripts/import-linkedin.py --help` for inputs. Raw signed-in captures are intentionally kept outside the repository; the import emits the selected public profile content and post data. The optional existing `LinkedinSummary/Linkedin.md` archive supplies additional dates and source permalinks.
+The existing snapshot was captured on 9 December 2026. Data lives in `src/data/linkedin/`; 245 locally saved profile, organization, and post images live in `public/images/linkedin/`. One unavailable source image was omitted. Video playback stays at the original source. Relative dates remain offsets from the original capture date. Original post permalinks are available for 36 entries; other source links open the original activity feed.
 
-All 168 post short links are expanded to their original destination URLs (five expired links were recovered from saved certificate previews) using `scripts/resolve-linkedin-links.py`, with the reusable mapping saved in `src/data/linkedin/link-destinations.json`. Full post and shared-post text is displayed by default; reactions and bookmarks are omitted.
+`scripts/import-linkedin.py` normalizes saved captures and optionally downloads their images. Raw signed-in captures stay outside the repository. The optional `LinkedinSummary/Linkedin.md` archive supplies additional dates and source permalinks. This redesign changes presentation and does not collect any new data.
+
+All 168 short links have been expanded to their original destination URLs, including five expired links recovered from saved certificate previews. `scripts/resolve-linkedin-links.py` maintains the reusable mapping in `src/data/linkedin/link-destinations.json`. Full post and quoted-post text appears by default; reactions and bookmarks are omitted.

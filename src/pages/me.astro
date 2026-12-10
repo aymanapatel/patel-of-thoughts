@@ -240,9 +240,25 @@ const techStack = [
             ))}
           </div>
           </div>
-          <p class="terminal-command terminal-cursor-line" data-step="reveal">
-            <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
-          </p>
+          <div class="terminal-boot-line" data-step="reveal" data-linux-bootline>
+            <p class="terminal-command terminal-cursor-line">
+              <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
+            </p>
+            <button type="button" class="terminal-boot" data-linux-boot>
+              <span class="terminal-prompt" aria-hidden="true">$</span> boot linux
+              <span class="terminal-boot-hint">real kernel, runs in your browser</span>
+            </button>
+          </div>
+          <div class="linux-shell" data-linux-shell hidden>
+            <div class="linux-shell-head">
+              <p class="terminal-command">
+                <span class="terminal-prompt">&gt;</span> boot linux
+              </p>
+              <button type="button" class="linux-shell-stop" data-linux-stop>poweroff</button>
+            </div>
+            <p class="linux-shell-status" data-linux-status role="status" aria-live="polite"></p>
+            <div class="linux-shell-screen" data-linux-screen></div>
+          </div>
         </div>
       </div>
     </div>
@@ -728,6 +744,113 @@ const techStack = [
     margin-top: 0;
   }
 
+  .terminal-boot-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .terminal-boot-line .terminal-cursor-line {
+    margin: 0;
+  }
+
+  .terminal-boot-line[hidden],
+  .linux-shell[hidden] {
+    display: none;
+  }
+
+  .terminal-boot,
+  .linux-shell-stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px dashed var(--color-terminal-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-terminal-text);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .terminal-boot:hover,
+  .terminal-boot:focus-visible,
+  .linux-shell-stop:hover,
+  .linux-shell-stop:focus-visible {
+    border-style: solid;
+    border-color: var(--color-terminal-accent);
+    background: rgba(100, 149, 255, 0.12);
+  }
+
+  .terminal-boot-hint {
+    color: var(--color-terminal-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .linux-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  .linux-shell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .linux-shell-head .terminal-command {
+    margin: 0;
+  }
+
+  .linux-shell-status {
+    margin: 0;
+    min-height: 1.4em;
+    color: var(--color-terminal-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .linux-shell-status[data-tone='ok'] {
+    color: var(--color-terminal-accent);
+  }
+
+  .linux-shell-status[data-tone='error'] {
+    color: #ffb4a8;
+  }
+
+  .linux-shell-screen {
+    height: 22rem;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-terminal-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-terminal-bg);
+    overflow: hidden;
+  }
+
+  .linux-shell-screen:empty {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .linux-shell-screen {
+      height: 18rem;
+    }
+
+    .terminal-boot-hint {
+      display: none;
+    }
+  }
+
   @media (max-width: 640px) {
     .terminal-whoami {
       grid-template-columns: 1fr;
@@ -1143,6 +1266,26 @@ const techStack = [
   import { initTerminalIntros } from "../scripts/terminal-intro";
 
   initTerminalIntros();
+
+  (() => {
+    /* ── Live Linux shell, loaded only on demand ───────────────────────── */
+    const bootButton = document.querySelector<HTMLButtonElement>('[data-linux-boot]');
+    const bootLine = document.querySelector<HTMLElement>('[data-linux-bootline]');
+    const pane = document.querySelector<HTMLElement>('[data-linux-shell]');
+    if (!bootButton || !bootLine || !pane) return;
+
+    bootButton.addEventListener('click', async () => {
+      bootLine.hidden = true;
+      pane.hidden = false;
+      (window as { posthog?: { capture(event: string): void } }).posthog?.capture('linux_shell_booted');
+      const { mountLinuxShell } = await import('../scripts/linux-shell');
+      mountLinuxShell(pane, () => {
+        pane.hidden = true;
+        bootLine.hidden = false;
+        bootButton.focus();
+      });
+    });
+  })();
 
   (() => {
     /* ── Scroll-activated entries ──────────────────────────────────────── */

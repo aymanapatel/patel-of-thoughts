@@ -14,4 +14,8 @@ export default defineConfig({
     remarkPlugins: [remarkReadingTime],
   },
   output: 'static',
+  vite: {
+    // Vite <8 pre-bundles unkernel away from its unkernel.wasm in dev.
+    optimizeDeps: { exclude: ['unkernel', 'unkernel/web'] },
+  },
 });

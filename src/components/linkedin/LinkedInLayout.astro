@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import '../../styles/linkedin.css';
+import data from '../../data/linkedin/profile.json';
+import posts from '../../data/linkedin/posts.json';
+interface Props {title: string; active: 'profile' | 'posts'}
+const {title, active} = Astro.props;
+const origin = import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title} | Ayman Patel</title>
+  <meta name="description" content="Ayman Patel’s professional profile and LinkedIn posts. Software engineering, AI, and life in London."/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, origin)}/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <meta name="theme-color" content="#f4f2ee"/>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="li-header">
+  <div class="li-topbar">
+    <a class="li-logo" href="/linkedin" aria-label="LinkedIn archive home">in</a>
+    <a class="li-search-link" href="/linkedin/posts#post-search"><Icon name="search" size={18}/><span>Search Ayman’s posts</span></a>
+    <nav aria-label="Main navigation" class="li-nav">
+      <a href="/" class="li-home"><Icon name="home"/><span>Home</span></a>
+      <a href="/linkedin/profile" class:list={{active:active==='profile'}} aria-current={active==='profile'?'page':undefined}><Icon name="user"/><span>Profile</span></a>
+      <a href="/linkedin/posts" class:list={{active:active==='posts'}} aria-current={active==='posts'?'page':undefined}><Icon name="posts"/><span>Posts</span></a>
+      <a class="li-portfolio" href="/me"><img src={data.photo} alt=""/><span>Portfolio ↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="li-page-heading"><a href="/me">Patel of Thought</a><span class="li-heading-divider">/</span><span>My corner of LinkedIn</span><span class="li-archive-label"><span></span> Personal archive</span></div>
+<div class:list={['li-layout',{'li-feed-layout':active==='posts'}]}>
+  {active==='posts' && <aside class="li-left">
+    <section class="li-card li-mini-profile">
+      <div class="li-mini-cover" style={`background-image:url(${data.cover})`}></div>
+      <a href="/linkedin/profile"><img class="li-avatar li-mini-avatar" src={data.photo} alt="Ayman Patel"/><h2>{data.name}</h2></a>
+      <p>{data.headline}</p><p class="li-muted">{data.location}</p>
+      <div class="li-mini-stats"><span>Followers <strong>{data.followers}</strong></span><span>Archived posts <strong>{posts.length}</strong></span></div>
+    </section>
+    <section class="li-card li-side-links"><a href="/linkedin/profile#experience"><Icon name="briefcase" size={18}/> Experience</a><a href="/linkedin/profile#education"><Icon name="user" size={18}/> Education</a><a href="/blog"><Icon name="posts" size={18}/> Engineering blog ↗</a></section>
+  </aside>}
+  <main id="content" class="li-main"><slot/></main>
+  <aside class="li-right">
+    <section class="li-card li-intro-card"><div class="li-eyebrow">BEYOND THE FEED</div><h2>A little more<br/>about me.</h2><p>Engineer. Builder.<br/>Always a student.</p><a href="/me" class="li-outline-button">Explore my portfolio <Icon name="arrow" size={17}/></a><div class="li-intro-decoration" aria-hidden="true">&lt;/&gt;</div></section>
+    <section class="li-card li-sidebar-section"><h2>Explore the archive</h2><a href="/linkedin/profile"><span><strong>The profile</strong><small>Experience, education & more</small></span><Icon name="arrow" size={18}/></a><a href="/linkedin/posts"><span><strong>The posts</strong><small>{posts.length} thoughts, updates & moments</small></span><Icon name="arrow" size={18}/></a><a href="/me/qmul-masters"><span><strong>The London chapter</strong><small>My master’s journey at QMUL</small></span><Icon name="arrow" size={18}/></a></section>
+    <section class="li-card li-sidebar-section"><h2>Find me elsewhere</h2><a href={data.url} target="_blank" rel="noreferrer"><span>LinkedIn</span><Icon name="external" size={16}/></a><a href="https://github.com/aymanapatel" target="_blank" rel="noreferrer"><span>GitHub</span><Icon name="external" size={16}/></a><a href="/blog"><span>Patel of Thought</span><Icon name="arrow" size={16}/></a></section>
+    <div class="li-footer"><p>A personal archive by Ayman Patel.<br/>Independent of LinkedIn.</p><p>Captured {data.capturedAt}.<br/>Counts reflect the capture date.</p><a href="/">Patel of Thought © 2026</a></div>
+  </aside>
+</div>
+</body>
+</html>

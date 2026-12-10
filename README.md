@@ -307,3 +307,15 @@ MIT - Use this however you'd like!
 ---
 
 Built with ❤️ using Astro, MDX, and React.
+
+## LinkedIn archive
+
+- `/linkedin` opens `/linkedin/profile`, with the captured About, experience, five education entries, 56 skills, 14 certifications, and seven publicly displayed recommendations.
+- `/linkedin/posts` contains 204 captured posts, with full-text search, media filters, sorting, full post text, and pagination.
+- `/linkedin/posts.json` provides the normalized post archive.
+
+The snapshot was captured on 9 December 2026 through the signed-in browser, scrolling the activity feed back seven years until it stopped growing. Data lives in `src/data/linkedin/`; 245 locally saved profile, organization, and post images live in `public/images/linkedin/`. One source image returned 404 and was omitted. Video playback stays on LinkedIn. Dates that LinkedIn only exposed relatively remain relative to the capture date. For 36 posts, original permalinks were available; other source links open the profile’s activity feed. Counts are snapshots. This is an independent personal archive.
+
+`scripts/import-linkedin.py` normalizes saved Ardia captures and optionally downloads their images. Run `python3 scripts/import-linkedin.py --help` for inputs. Raw signed-in captures are intentionally kept outside the repository; the import emits the selected public profile content and post data. The optional existing `LinkedinSummary/Linkedin.md` archive supplies additional dates and source permalinks.
+
+All 168 post short links are expanded to their original destination URLs (five expired links were recovered from saved certificate previews) using `scripts/resolve-linkedin-links.py`, with the reusable mapping saved in `src/data/linkedin/link-destinations.json`. Full post and shared-post text is displayed by default; reactions and bookmarks are omitted.

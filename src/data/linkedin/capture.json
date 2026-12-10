@@ -1,0 +1,17 @@
+{
+  "source": "https://www.linkedin.com/in/aymanapatel/",
+  "capturedAt": "9 December 2026",
+  "posts": 204,
+  "oldestLabel": "7 years before capture",
+  "feedStoppedGrowing": true,
+  "imageFiles": 245,
+  "imageFailures": [
+    {
+      "path": "/images/linkedin/ee2eb2eac22c90de77.jpg",
+      "error": "Source image unavailable"
+    }
+  ],
+  "dateNote": "Relative dates are preserved as offsets from the capture date. Exact dates are retained where available in the existing archive.",
+  "sourceNote": "Posts without a captured permalink link to the profile activity feed.",
+  "videoNote": "Video posts link to LinkedIn for playback."
+}

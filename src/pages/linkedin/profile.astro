@@ -1,0 +1,37 @@
+---
+import Layout from '../../components/linkedin/LinkedInLayout.astro';
+import Icon from '../../components/linkedin/Icon.astro';
+import PostsFeed from '../../components/linkedin/PostsFeed';
+import profile from '../../data/linkedin/profile.json';
+import posts from '../../data/linkedin/posts.json';
+const aboutLines = profile.about.split('\n');
+const featured = [
+ {label:'Website', title:'Ayman’s portfolio', detail:'Systems, projects, and a little about me.',href:'/me',art:'<ayman />'},
+ {label:'Open source', title:'My GitHub profile', detail:'Coding in anything and everything.',href:'https://github.com/aymanapatel',art:'git commit'},
+ {label:'Engineering notes', title:'Patel of Thought', detail:'All things software engineering.',href:'/blog',art:'{ thoughts }'},
+];
+---
+<Layout title="Profile" active="profile">
+  <section class="li-card li-profile-hero" aria-label="Profile overview">
+    <img class="li-cover" src={profile.cover} alt="Ayman’s LinkedIn profile cover" fetchpriority="high"/>
+    <div class="li-profile-details">
+      <img class="li-avatar li-main-avatar" src={profile.photo} alt={profile.name} fetchpriority="high"/>
+      <div class="li-profile-title"><h1>{profile.name}<span class="li-pronouns">{profile.pronouns}</span></h1></div>
+      <p class="li-profile-headline">{profile.headline}</p>
+      <p class="li-profile-location">{profile.location} <span aria-hidden="true">·</span> <a href={profile.url} target="_blank" rel="noreferrer">View on LinkedIn ↗</a></p>
+      <div class="li-profile-followers">{profile.followers} followers <span>·</span> {profile.connections} connections</div>
+      <div class="li-profile-actions"><a class="li-primary-button" href="/linkedin/posts"><Icon name="posts" size={17}/>View my posts</a><a class="li-outline-button" href={profile.url} target="_blank" rel="noreferrer">Connect on LinkedIn <Icon name="external" size={15}/></a><a class="li-outline-button" href="/ayman-cv.pdf" target="_blank">Résumé <Icon name="arrow" size={16}/></a></div>
+      <div class="li-open-note"><div><strong>Let’s build something.</strong><span>Backend, full-stack, and AI engineering.</span></div><a href="/me">More about me ↗</a></div>
+    </div>
+    <nav class="li-section-nav" aria-label="Profile sections"><a href="#about">About</a><a href="#activity">Activity</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#recommendations">Recommendations</a></nav>
+  </section>
+  <section id="about" class="li-card li-section"><h2>About</h2><div class="li-about-text">{aboutLines.slice(0,3).join('\n')}</div><details class="li-about-details"><summary>Read more about me</summary><div class="li-about-text">{aboutLines.slice(3).join('\n')}</div></details><div class="li-skills-row"><Icon name="briefcase" size={25}/><div><strong>Top skills</strong><p>{profile.topSkills.join(' · ')}</p></div></div></section>
+  <section class="li-card li-section"><h2>Featured</h2><div class="li-featured-grid">{featured.map(item=><a class="li-featured-card" href={item.href} target={item.href.startsWith('http')?'_blank':undefined} rel={item.href.startsWith('http')?'noreferrer':undefined}><div class="li-featured-art" aria-hidden="true">{item.art}</div><div class="li-featured-text"><small>{item.label}</small><strong>{item.title} ↗</strong><small>{item.detail}</small></div></a>)}</div></section>
+  <section id="activity" class="li-card li-section li-profile-activity"><div class="li-activity-heading"><div><h2>Activity</h2><p>{profile.followers} followers · {posts.length} archived posts</p></div><a href="/linkedin/posts" class="li-outline-button">All posts <Icon name="arrow" size={16}/></a></div><PostsFeed posts={posts.slice(0,2)} name={profile.name} photo={profile.photo} headline={profile.headline} preview client:visible/><a class="li-section-footer" href="/linkedin/posts">Show all {posts.length} posts <Icon name="arrow" size={18}/></a></section>
+  <section id="experience" class="li-card li-section"><h2>Experience</h2><div class="li-org">{profile.mastercardLogo?<img src={profile.mastercardLogo} alt="Mastercard" loading="lazy"/>:<Icon name="briefcase" size={40}/>}<div><h3>Mastercard</h3><p>6 yrs 2 mos · India</p></div></div><div class="li-role-list">{profile.experience.map(role=><div class="li-role"><h3>{role.title}</h3><p class="li-role-dates">{role.dates}</p><details><summary>Role & responsibilities</summary><p class="li-role-description">{role.description}</p></details></div>)}</div><hr style="border:0;border-top:1px solid #eee;margin:25px 0"/><div class="li-org">{profile.mastercardLogo&&<img src={profile.mastercardLogo} alt="" loading="lazy"/>}<div><h3>Software Engineer Internship</h3><p>Mastercard · Internship</p><p>May 2018 – Jul 2018 · 3 mos</p></div></div><p class="li-role-description">{profile.internship.split('Worked on')[1]?'Worked on'+profile.internship.split('Worked on')[1]:profile.internship}</p><hr style="border:0;border-top:1px solid #eee;margin:25px 0"/><div class="li-org"><Icon name="briefcase" size={40}/><div><h3>Executive</h3><p>ACM, Association for Computing Machinery</p><p>Jul 2016 – Apr 2017 · 10 mos</p></div></div></section>
+  <section id="education" class="li-card li-section"><h2>Education</h2>{profile.education.map(item=><div class="li-education-item">{item.logo?<img src={item.logo} alt="" loading="lazy"/>:<Icon name="user" size={40}/>}<div><h3>{item.name}</h3><p>{item.degree}</p>{item.dates&&<p class="li-muted">{item.dates}</p>}{item.description&&<details><summary>Course details</summary><p>{item.description}</p></details>}</div></div>)}</section>
+  <section id="certifications" class="li-card li-section"><h2>Licenses & certifications <span class="li-count-badge">{profile.certifications.length}</span></h2><div class="li-cert-grid">{profile.certifications.slice(0,4).map(cert=><div class="li-cert-item"><h3>{cert.title}</h3><p>{cert.issuer}</p><p>{cert.date}</p></div>)}</div><details class="li-details-toggle"><summary>Show all {profile.certifications.length} certifications</summary><div class="li-cert-grid">{profile.certifications.slice(4).map(cert=><div class="li-cert-item"><h3>{cert.title}</h3><p>{cert.issuer}</p><p>{cert.date}</p></div>)}</div></details></section>
+  <section id="skills" class="li-card li-section"><h2>Skills <span class="li-count-badge">{profile.skills.length}</span></h2><div class="li-skill-pills">{profile.skills.slice(0,16).map(skill=><span>{skill}</span>)}</div><details class="li-details-toggle"><summary>Show all skills</summary><div class="li-skill-pills">{profile.skills.slice(16).map(skill=><span>{skill}</span>)}</div></details></section>
+  <section id="recommendations" class="li-card li-section"><h2>Recommendations</h2>{profile.recommendations.map(rec=><div class="li-recommendation"><div class="li-recommendation-header">{rec.photo&&<img src={rec.photo} alt="" loading="lazy"/>}<div><h3>{rec.name}</h3><p>{rec.headline}</p><p>{rec.context}</p></div></div><blockquote>{rec.text}</blockquote></div>)}</section>
+  <p class="li-profile-snapshot">A snapshot of my professional journey, captured {profile.capturedAt}. <a href={profile.url} target="_blank" rel="noreferrer">See my latest profile on LinkedIn ↗</a></p>
+</Layout>

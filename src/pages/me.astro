@@ -29,6 +29,28 @@ function shortSlug(slug: string): string {
   return slug.split("/").pop() || slug;
 }
 
+const whoamiLines = [
+  { tag: "info", text: "Ayman Patel. Full-stack and AI engineer based in London." },
+  {
+    tag: "info",
+    text: "6 years at Mastercard (2019–2025), most recently as a Senior Software Engineer. Helped build a subscription payments system used by Mastercard products worldwide, and took features end to end, from product spec and Figma designs through architecture to production.",
+  },
+  {
+    tag: "info",
+    text: "Java 21 / Spring and React / TypeScript, plus LLM and agentic systems (Nebius AI Fellowship). I run multiple coding agents to plan, build and review my work every day.",
+  },
+  { tag: "info", text: "MSc Advanced Computer Science, Queen Mary University of London." },
+  {
+    tag: "info",
+    text: "Hackathon regular in the London scene. My AI research agent won Most Secure Build at {Tech: Europe}, and I placed 3rd at Encode.",
+  },
+  {
+    tag: "info",
+    text: "Mentored interns, active in the engineering guilds, and I write about Postgres, RAG and eBPF.",
+  },
+  { tag: "status", text: "Open to Senior and SWE II roles. Available now." },
+];
+
 const techStack = [
   {
     name: "Frontend",
@@ -139,34 +161,53 @@ const techStack = [
   <div class="hero">
     <div class="container hero-grid">
       <div class="hero-card">
-        <aside class="hero-profile" aria-label="Ayman Patel">
-          <div class="hero-profile-photo">
-            <img src="/images/ayman-patel.png" alt="Ayman Patel smiling by the sea" />
-          </div>
-          <div class="hero-profile-details">
-            <p class="hero-profile-label">Ayman Patel</p>
-            <p class="hero-profile-status"><span aria-hidden="true"></span> Available to connect</p>
-          </div>
-        </aside>
-        <div class="hero-card-inner hero-terminal">
+        <div class="hero-card-inner hero-terminal" data-terminal>
+          <script is:inline>
+            (function () {
+              var terminal = document.currentScript.parentElement;
+              try {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                if (sessionStorage.getItem('terminal-intro-played')) return;
+              } catch (e) {
+                return;
+              }
+              terminal.setAttribute('data-anim', 'pending');
+              // Never leave the terminal blank if the animation script fails to load.
+              setTimeout(function () {
+                if (terminal.getAttribute('data-anim') === 'pending') terminal.removeAttribute('data-anim');
+              }, 2500);
+            })();
+          </script>
           <div class="terminal-bar" aria-hidden="true">
             <span class="terminal-dot dot-red"></span>
             <span class="terminal-dot dot-yellow"></span>
             <span class="terminal-dot dot-green"></span>
             <span class="terminal-title">root@aymanpatel:~</span>
              </div>
-          <p class="terminal-muted">[system] boot sequence complete.</p>
-          <p class="terminal-muted">[system] interface loaded in silent mode.</p>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> whoami
+          <p class="terminal-muted" data-step="print">[system] boot sequence complete.</p>
+          <p class="terminal-muted" data-step="print">[system] interface loaded in silent mode.</p>
+          <p class="terminal-command" data-step="command">
+            <span class="terminal-prompt">&gt;</span> <span data-type-text>whoami</span>
           </p>
-          <p class="terminal-info">
-            [info] {profile.role}. {profile.tagline}
+          <div class="terminal-whoami">
+          <figure class="terminal-avatar" data-step="reveal">
+            <div class="terminal-avatar-photo">
+              <img src="/images/ayman-patel.png" alt="Ayman Patel smiling by the sea" />
+            </div>
+            <figcaption class="terminal-avatar-status"><span aria-hidden="true"></span> Available to connect</figcaption>
+          </figure>
+          <div class="terminal-output">
+            {whoamiLines.map((line) => (
+              <p class:list={["terminal-info", `terminal-${line.tag}`]} data-step="output">
+                <span class="terminal-tag">[{line.tag}]</span> <span data-type-text>{line.text}</span>
+              </p>
+            ))}
+          </div>
+          </div>
+          <p class="terminal-command" data-step="command">
+            <span class="terminal-prompt">&gt;</span> <span data-type-text>open /socials</span>
           </p>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> open /socials
-          </p>
-          <div class="terminal-socials" aria-label="Social links">
+          <div class="terminal-socials" aria-label="Social links" data-step="reveal">
             <a
               class="terminal-button"
               href={profile.links.github}
@@ -209,10 +250,10 @@ const techStack = [
               YouTube
             </a> -->
           </div>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> open /portfolio
+          <p class="terminal-command" data-step="command">
+            <span class="terminal-prompt">&gt;</span> <span data-type-text>open /portfolio</span>
           </p>
-          <div class="terminal-actions" aria-label="Portfolio links">
+          <div class="terminal-actions" aria-label="Portfolio links" data-step="reveal">
             <a class="terminal-action" href={profile.links.blog}>
               Blog
               <span class="button-arrow" aria-hidden="true">-&gt;</span>
@@ -227,8 +268,8 @@ const techStack = [
               <span class="button-arrow" aria-hidden="true">-&gt;</span>
             </a>
           </div>
-          <p class="terminal-command terminal-cursor-line">
-            <span class="terminal-prompt">&gt;</span> _
+          <p class="terminal-command terminal-cursor-line" data-step="reveal">
+            <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
           </p>
         </div>
       </div>
@@ -460,35 +501,28 @@ const techStack = [
 
   .hero-card {
     width: 100%;
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 12.5rem minmax(0, 1fr);
-    gap: var(--space-lg);
-    align-items: stretch;
   }
 
-  .hero-profile {
-    background-color: var(--color-terminal-bg);
-    background-image:
-      linear-gradient(rgba(11, 27, 51, 0.45), rgba(11, 27, 51, 0.45)),
-      url('/images/network-background.webp');
-    background-size: cover;
-    background-position: center;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: var(--radius-md);
-    box-shadow:
-      0 28px 70px rgba(0, 0, 0, 0.4),
-      inset 0 0 0 1px rgba(131, 170, 255, 0.06);
-    padding: var(--space-md);
+  .terminal-whoami {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-xs);
+  }
+
+  .terminal-avatar {
+    margin: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    gap: var(--space-md);
     text-align: center;
   }
 
-  .hero-profile-photo {
+  .terminal-avatar-photo {
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
@@ -497,36 +531,28 @@ const techStack = [
     box-shadow: 0 0 0 0.4rem rgba(131, 170, 255, 0.12);
   }
 
-  .hero-profile-photo img {
+  .terminal-avatar-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .hero-profile-label {
-    margin: var(--space-lg) 0 var(--space-xs);
-    color: var(--color-terminal-text);
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-  }
-
-  .hero-profile-details {
-    display: contents;
-  }
-
-  .hero-profile-status {
+  .terminal-avatar-status {
     margin: 0;
     color: var(--color-terminal-muted);
     font-size: var(--font-size-xs);
+    line-height: 1.4;
+    white-space: nowrap;
   }
 
-  .hero-profile-status span {
+  .terminal-avatar-status span {
     display: inline-block;
     width: 0.45rem;
     height: 0.45rem;
     margin-right: 0.35rem;
     border-radius: 50%;
     background-color: var(--color-terminal-accent);
+    box-shadow: 0 0 6px var(--color-terminal-accent);
   }
 
   .hero-card-inner.hero-terminal {
@@ -607,10 +633,33 @@ const techStack = [
     font-weight: 600;
   }
 
+  .terminal-output {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
   .terminal-info {
     margin: 0;
     color: var(--color-terminal-text);
     line-height: 1.7;
+    /* Hanging indent keeps wrapped lines aligned after the "[info] " tag. */
+    padding-left: 7ch;
+    text-indent: -7ch;
+  }
+
+  .terminal-tag {
+    color: var(--color-terminal-muted);
+  }
+
+  .terminal-status,
+  .terminal-status .terminal-tag {
+    color: var(--color-terminal-accent);
+  }
+
+  .terminal-status {
+    padding-left: 9ch;
+    text-indent: -9ch;
   }
 
   .terminal-socials {
@@ -687,34 +736,94 @@ const techStack = [
     margin-top: 0;
   }
 
+  /* ── Terminal intro animation ──────────────────────────────────────── */
+  .terminal-cursor {
+    display: inline-block;
+    color: var(--color-terminal-accent);
+    animation: terminal-blink 1.05s steps(1, end) infinite;
+  }
+
+  @keyframes terminal-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .hero-terminal[data-anim] [data-step]:not(.is-shown) {
+    visibility: hidden;
+  }
+
+  .hero-terminal[data-anim] [data-step="reveal"] > * {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.32s ease,
+      transform 0.32s ease;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .hero-terminal[data-anim] [data-step="reveal"].is-shown > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Untyped text stays in the layout (transparent) so lines never reflow while typing. */
+  .hero-terminal :global(.tt-rest) {
+    color: transparent;
+  }
+
+  .hero-terminal :global(.tt-caret) {
+    position: relative;
+    display: inline-block;
+    width: 0;
+  }
+
+  .hero-terminal :global(.tt-caret)::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: -0.95em;
+    width: 0.55em;
+    height: 1.1em;
+    background: var(--color-terminal-accent);
+    opacity: 0.85;
+    box-shadow: 0 0 8px rgba(131, 170, 255, 0.6);
+  }
+
+  .hero-terminal[data-anim] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .terminal-cursor {
+      animation: none;
+    }
+  }
+
   @media (max-width: 640px) {
-    .hero-card {
+    .terminal-whoami {
       grid-template-columns: 1fr;
+      gap: var(--space-md);
     }
 
-    .hero-profile {
-      min-height: 10rem;
+    .terminal-avatar {
       flex-direction: row;
-      justify-content: flex-start;
-      gap: var(--space-lg);
       text-align: left;
     }
 
-    .hero-profile-photo {
-      width: 7rem;
+    .terminal-avatar-photo {
+      width: 4.5rem;
       flex-shrink: 0;
-    }
-
-    .hero-profile-details {
-      display: block;
-    }
-
-    .hero-profile-label {
-      margin: 0 0 var(--space-xs);
     }
 
     .hero-card-inner.hero-terminal {
       padding: var(--space-lg);
+    }
+
+    .terminal-info,
+    .terminal-status {
+      padding-left: 0;
+      text-indent: 0;
     }
 
     .terminal-socials {
@@ -1103,6 +1212,89 @@ const techStack = [
 </style>
 
 <script>
+  (() => {
+    /* ── Terminal intro: type commands, print output, reveal links ─────── */
+    const terminal = document.querySelector<HTMLElement>('[data-terminal][data-anim="pending"]');
+    if (!terminal) return;
+    terminal.setAttribute('data-anim', 'running');
+
+    const steps = Array.from(terminal.querySelectorAll<HTMLElement>('[data-step]'));
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const typed: { target: HTMLElement; text: string }[] = [];
+    let skipped = false;
+
+    const finish = () => {
+      if (terminal.getAttribute('data-anim') === null) return;
+      skipped = true;
+      typed.forEach(({ target, text }) => {
+        target.textContent = text;
+      });
+      steps.forEach((step) => step.classList.add('is-shown'));
+      terminal.removeAttribute('data-anim');
+      terminal.removeEventListener('click', finish);
+      try {
+        sessionStorage.setItem('terminal-intro-played', '1');
+      } catch {
+        // Storage can be unavailable in private modes; replaying is harmless.
+      }
+    };
+
+    terminal.addEventListener('click', finish);
+
+    const type = async (target: HTMLElement, charsPerTick: number, tickMs: number, jitter = 0) => {
+      const text = target.textContent ?? '';
+      typed.push({ target, text });
+      const done = document.createElement('span');
+      const caret = document.createElement('span');
+      const rest = document.createElement('span');
+      caret.className = 'tt-caret';
+      caret.setAttribute('aria-hidden', 'true');
+      rest.className = 'tt-rest';
+      rest.textContent = text;
+      target.replaceChildren(done, caret, rest);
+
+      for (let i = 0; i < text.length && !skipped; i += charsPerTick) {
+        await sleep(tickMs + Math.random() * jitter);
+        if (skipped) return;
+        const end = Math.min(text.length, i + charsPerTick);
+        done.textContent = text.slice(0, end);
+        rest.textContent = text.slice(end);
+      }
+      if (!skipped) target.textContent = text;
+    };
+
+    const run = async () => {
+      await sleep(250);
+      for (const step of steps) {
+        if (skipped) return;
+        step.classList.add('is-shown');
+        const kind = step.dataset.step;
+
+        if (kind === 'print') {
+          await type(step, 3, 14);
+          await sleep(180);
+        } else if (kind === 'command') {
+          const target = step.querySelector<HTMLElement>('[data-type-text]') ?? step;
+          await sleep(150);
+          await type(target, 1, 30, 25);
+          await sleep(180);
+        } else if (kind === 'output') {
+          const target = step.querySelector<HTMLElement>('[data-type-text]') ?? step;
+          await type(target, 16, 16);
+          await sleep(60);
+        } else if (kind === 'reveal') {
+          Array.from(step.children).forEach((child, i) => {
+            (child as HTMLElement).style.setProperty('--i', String(i));
+          });
+          await sleep(140 + step.children.length * 90);
+        }
+      }
+      finish();
+    };
+
+    run();
+  })();
+
   (() => {
     /* ── Scroll-activated entries ──────────────────────────────────────── */
     const items = document.querySelectorAll<HTMLElement>('[data-tl-entry]');

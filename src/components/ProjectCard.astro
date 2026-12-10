@@ -13,32 +13,32 @@ interface Props {
   tags?: string[];
   stack?: string[];
   role?: string;
+  year?: number;
   github?: string;
   live?: string;
   embed?: ProjectEmbed;
 }
 
-const { title, description, href, cover, tags = [], stack = [], role, github, live, embed } =
+const { title, description, href, cover, tags = [], stack = [], role, year, github, live, embed } =
   Astro.props;
 ---
 
 <article class="portfolio-card">
   <a class="portfolio-card-link" href={href}>
-    {cover && <img src={cover} alt={title} class="portfolio-card-cover" />}
+    {cover && <img src={cover} alt="" class="portfolio-card-cover" loading="lazy" />}
     <div class="portfolio-card-body">
-      <div class="portfolio-card-header">
-        <h3 class="portfolio-card-title">{title}</h3>
-        {role && <span class="portfolio-card-role">{role}</span>}
-      </div>
+      {(role || year) && <p class="eyebrow">{[role, year].filter(Boolean).join(" · ")}</p>}
+      <h3 class="portfolio-card-title">{title}</h3>
       <p class="portfolio-card-description">{description}</p>
       {(tags.length > 0 || stack.length > 0) && (
         <div class="portfolio-card-tags">
           {stack.map((item) => (
             <span class="pill">{item}</span>
           ))}
-          {tags.map((tag) => (
-            <span class="pill pill-muted">{tag}</span>
-          ))}
+          {stack.length === 0 &&
+            tags.map((tag) => (
+              <span class="pill pill-muted">{tag}</span>
+            ))}
         </div>
       )}
     </div>

@@ -2,10 +2,12 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
 import Section from "../components/Section.astro";
+import TerminalIntroGuard from "../components/TerminalIntroGuard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import PostCard from "../components/PostCard.astro";
 import { profile } from "../data/profile";
 import { testimonials } from "../data/testimonials";
+import { whoamiLines } from "../data/whoami";
 
 const projects = (
   await getCollection("projects", ({ data }) => !data.draft)
@@ -28,28 +30,6 @@ function formatDate(date: Date): string {
 function shortSlug(slug: string): string {
   return slug.split("/").pop() || slug;
 }
-
-const whoamiLines = [
-  { tag: "info", text: "Ayman Patel. Full-stack and AI engineer based in London." },
-  {
-    tag: "info",
-    text: "6 years at Mastercard (2019–2025), most recently as a Senior Software Engineer. Helped build a subscription payments system used by Mastercard products worldwide, and took features end to end, from product spec and Figma designs through architecture to production.",
-  },
-  {
-    tag: "info",
-    text: "Java 21 / Spring and React / TypeScript, plus LLM and agentic systems (Nebius AI Fellowship). I run multiple coding agents to plan, build and review my work every day.",
-  },
-  { tag: "info", text: "MSc Advanced Computer Science, Queen Mary University of London." },
-  {
-    tag: "info",
-    text: "Hackathon regular in the London scene. My AI research agent won Most Secure Build at {Tech: Europe}, and I placed 3rd at Encode.",
-  },
-  {
-    tag: "info",
-    text: "Mentored interns, active in the engineering guilds, and I write about Postgres, RAG and eBPF.",
-  },
-  { tag: "status", text: "Open to Senior and SWE II roles. Available now." },
-];
 
 const techStack = [
   {
@@ -161,31 +141,87 @@ const techStack = [
   <div class="hero">
     <div class="container hero-grid">
       <div class="hero-card">
-        <div class="hero-card-inner hero-terminal" data-terminal>
-          <script is:inline>
-            (function () {
-              var terminal = document.currentScript.parentElement;
-              try {
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                if (sessionStorage.getItem('terminal-intro-played')) return;
-              } catch (e) {
-                return;
-              }
-              terminal.setAttribute('data-anim', 'pending');
-              // Never leave the terminal blank if the animation script fails to load.
-              setTimeout(function () {
-                if (terminal.getAttribute('data-anim') === 'pending') terminal.removeAttribute('data-anim');
-              }, 2500);
-            })();
-          </script>
+        <div class="hero-card-inner hero-terminal" data-terminal="me" data-anim-budget="1800">
+          <TerminalIntroGuard />
           <div class="terminal-bar" aria-hidden="true">
             <span class="terminal-dot dot-red"></span>
             <span class="terminal-dot dot-yellow"></span>
             <span class="terminal-dot dot-green"></span>
             <span class="terminal-title">root@aymanpatel:~</span>
              </div>
-          <p class="terminal-muted" data-step="print">[system] boot sequence complete.</p>
-          <p class="terminal-muted" data-step="print">[system] interface loaded in silent mode.</p>
+          <div class="terminal-link-groups">
+            <div class="terminal-link-group">
+              <p class="terminal-command" data-step="command">
+                <span class="terminal-prompt">&gt;</span> <span data-type-text data-typo="open /socails">open /socials</span>
+              </p>
+              <div class="terminal-socials" aria-label="Social links" data-step="reveal">
+                <a
+                  class="terminal-button"
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'github' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z"/>
+                  </svg>
+                  GitHub
+                </a>
+                <a
+                  class="terminal-button"
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'linkedin' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z"/>
+                  </svg>
+                  LinkedIn
+                </a>
+                <a
+                  class="terminal-button"
+                  href={profile.links.twitter}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'x' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+                  </svg>
+                  <span class="terminal-handle">@ayman_alderson</span>
+                </a>
+                <!-- <a
+                  class="terminal-button"
+                  href={profile.links.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube
+                </a> -->
+              </div>
+            </div>
+            <div class="terminal-link-group">
+              <p class="terminal-command" data-step="command">
+                <span class="terminal-prompt">&gt;</span> <span data-type-text data-typo="open /protfolio">open /portfolio</span>
+              </p>
+              <div class="terminal-actions" aria-label="Portfolio links" data-step="reveal">
+                <a class="terminal-action" href={profile.links.blog}>
+                  Blog
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="terminal-action" href="/me#projects">
+                  Projects
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="terminal-action terminal-action-light" href={profile.links.cv} target="_blank" rel="noreferrer"
+                   onclick="window.posthog?.capture('cv_clicked')">
+                  Open CV
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </div>
           <p class="terminal-command" data-step="command">
             <span class="terminal-prompt">&gt;</span> <span data-type-text>whoami</span>
           </p>
@@ -203,70 +239,6 @@ const techStack = [
               </p>
             ))}
           </div>
-          </div>
-          <p class="terminal-command" data-step="command">
-            <span class="terminal-prompt">&gt;</span> <span data-type-text>open /socials</span>
-          </p>
-          <div class="terminal-socials" aria-label="Social links" data-step="reveal">
-            <a
-              class="terminal-button"
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'github' })"
-            >
-              <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z"/>
-              </svg>
-              GitHub
-            </a>
-            <a
-              class="terminal-button"
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'linkedin' })"
-            >
-              <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z"/>
-              </svg>
-              LinkedIn
-            </a>
-            <a
-              class="terminal-button"
-              href={profile.links.twitter}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'x' })"
-            >
-              X
-            </a>
-            <!-- <a
-              class="terminal-button"
-              href={profile.links.youtube}
-              target="_blank"
-              rel="noreferrer"
-            >
-              YouTube
-            </a> -->
-          </div>
-          <p class="terminal-command" data-step="command">
-            <span class="terminal-prompt">&gt;</span> <span data-type-text>open /portfolio</span>
-          </p>
-          <div class="terminal-actions" aria-label="Portfolio links" data-step="reveal">
-            <a class="terminal-action" href={profile.links.blog}>
-              Blog
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
-            <a class="terminal-action" href="/me#projects">
-              Projects
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
-            <a class="terminal-action terminal-action-light" href={profile.links.cv} target="_blank" rel="noreferrer"
-               onclick="window.posthog?.capture('cv_clicked')">
-              Open CV
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
           </div>
           <p class="terminal-command terminal-cursor-line" data-step="reveal">
             <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
@@ -496,7 +468,7 @@ const techStack = [
     flex-direction: column;
     align-items: center;
     text-align: left;
-    padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    padding: var(--space-lg) var(--space-lg) var(--space-xl);
   }
 
   .hero-card {
@@ -507,7 +479,7 @@ const techStack = [
 
   .terminal-whoami {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: var(--space-xl);
     align-items: start;
     margin-top: var(--space-xs);
@@ -571,22 +543,34 @@ const techStack = [
     gap: var(--space-sm);
     overflow: hidden;
     position: relative;
-  }
-
-  .hero-card-inner.hero-terminal::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
+    background-image:
       linear-gradient(rgba(131, 170, 255, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(131, 170, 255, 0.025) 1px, transparent 1px);
     background-size: 100% 22px, 26px 100%;
-    pointer-events: none;
+    background-attachment: local;
   }
 
-  .hero-card-inner.hero-terminal > * {
-    position: relative;
-    z-index: 1;
+  /* Keep the whole terminal frame on screen below the sticky header;
+     anything taller scrolls inside the terminal instead of the page. */
+  @media (min-width: 641px) {
+    .hero-card-inner.hero-terminal {
+      max-height: calc(100svh - 4rem - 2.5rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-terminal-border) transparent;
+    }
+  }
+
+  .terminal-link-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-xl);
+  }
+
+  @media (max-width: 900px) {
+    .terminal-link-groups {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 900px) {
@@ -642,7 +626,8 @@ const techStack = [
   .terminal-info {
     margin: 0;
     color: var(--color-terminal-text);
-    line-height: 1.7;
+    font-size: 0.9375rem;
+    line-height: 1.6;
     /* Hanging indent keeps wrapped lines aligned after the "[info] " tag. */
     padding-left: 7ch;
     text-indent: -7ch;
@@ -664,7 +649,7 @@ const techStack = [
 
   .terminal-socials {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr);
     gap: var(--space-sm);
     margin: var(--space-xs) 0 var(--space-sm);
   }
@@ -676,8 +661,8 @@ const techStack = [
   }
 
   .terminal-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-sm);
     margin: var(--space-xs) 0 var(--space-sm);
   }
@@ -712,6 +697,13 @@ const techStack = [
     width: 100%;
   }
 
+  .terminal-handle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: none;
+  }
+
   .terminal-button:hover,
   .terminal-action:hover {
     background: var(--color-terminal-accent);
@@ -734,70 +726,6 @@ const techStack = [
 
   .terminal-cursor-line {
     margin-top: 0;
-  }
-
-  /* ── Terminal intro animation ──────────────────────────────────────── */
-  .terminal-cursor {
-    display: inline-block;
-    color: var(--color-terminal-accent);
-    animation: terminal-blink 1.05s steps(1, end) infinite;
-  }
-
-  @keyframes terminal-blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  .hero-terminal[data-anim] [data-step]:not(.is-shown) {
-    visibility: hidden;
-  }
-
-  .hero-terminal[data-anim] [data-step="reveal"] > * {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 0.32s ease,
-      transform 0.32s ease;
-    transition-delay: calc(var(--i, 0) * 90ms);
-  }
-
-  .hero-terminal[data-anim] [data-step="reveal"].is-shown > * {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Untyped text stays in the layout (transparent) so lines never reflow while typing. */
-  .hero-terminal :global(.tt-rest) {
-    color: transparent;
-  }
-
-  .hero-terminal :global(.tt-caret) {
-    position: relative;
-    display: inline-block;
-    width: 0;
-  }
-
-  .hero-terminal :global(.tt-caret)::after {
-    content: "";
-    position: absolute;
-    left: 1px;
-    top: -0.95em;
-    width: 0.55em;
-    height: 1.1em;
-    background: var(--color-terminal-accent);
-    opacity: 0.85;
-    box-shadow: 0 0 8px rgba(131, 170, 255, 0.6);
-  }
-
-  .hero-terminal[data-anim] {
-    cursor: pointer;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .terminal-cursor {
-      animation: none;
-    }
   }
 
   @media (max-width: 640px) {
@@ -1212,88 +1140,9 @@ const techStack = [
 </style>
 
 <script>
-  (() => {
-    /* ── Terminal intro: type commands, print output, reveal links ─────── */
-    const terminal = document.querySelector<HTMLElement>('[data-terminal][data-anim="pending"]');
-    if (!terminal) return;
-    terminal.setAttribute('data-anim', 'running');
+  import { initTerminalIntros } from "../scripts/terminal-intro";
 
-    const steps = Array.from(terminal.querySelectorAll<HTMLElement>('[data-step]'));
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-    const typed: { target: HTMLElement; text: string }[] = [];
-    let skipped = false;
-
-    const finish = () => {
-      if (terminal.getAttribute('data-anim') === null) return;
-      skipped = true;
-      typed.forEach(({ target, text }) => {
-        target.textContent = text;
-      });
-      steps.forEach((step) => step.classList.add('is-shown'));
-      terminal.removeAttribute('data-anim');
-      terminal.removeEventListener('click', finish);
-      try {
-        sessionStorage.setItem('terminal-intro-played', '1');
-      } catch {
-        // Storage can be unavailable in private modes; replaying is harmless.
-      }
-    };
-
-    terminal.addEventListener('click', finish);
-
-    const type = async (target: HTMLElement, charsPerTick: number, tickMs: number, jitter = 0) => {
-      const text = target.textContent ?? '';
-      typed.push({ target, text });
-      const done = document.createElement('span');
-      const caret = document.createElement('span');
-      const rest = document.createElement('span');
-      caret.className = 'tt-caret';
-      caret.setAttribute('aria-hidden', 'true');
-      rest.className = 'tt-rest';
-      rest.textContent = text;
-      target.replaceChildren(done, caret, rest);
-
-      for (let i = 0; i < text.length && !skipped; i += charsPerTick) {
-        await sleep(tickMs + Math.random() * jitter);
-        if (skipped) return;
-        const end = Math.min(text.length, i + charsPerTick);
-        done.textContent = text.slice(0, end);
-        rest.textContent = text.slice(end);
-      }
-      if (!skipped) target.textContent = text;
-    };
-
-    const run = async () => {
-      await sleep(250);
-      for (const step of steps) {
-        if (skipped) return;
-        step.classList.add('is-shown');
-        const kind = step.dataset.step;
-
-        if (kind === 'print') {
-          await type(step, 3, 14);
-          await sleep(180);
-        } else if (kind === 'command') {
-          const target = step.querySelector<HTMLElement>('[data-type-text]') ?? step;
-          await sleep(150);
-          await type(target, 1, 30, 25);
-          await sleep(180);
-        } else if (kind === 'output') {
-          const target = step.querySelector<HTMLElement>('[data-type-text]') ?? step;
-          await type(target, 16, 16);
-          await sleep(60);
-        } else if (kind === 'reveal') {
-          Array.from(step.children).forEach((child, i) => {
-            (child as HTMLElement).style.setProperty('--i', String(i));
-          });
-          await sleep(140 + step.children.length * 90);
-        }
-      }
-      finish();
-    };
-
-    run();
-  })();
+  initTerminalIntros();
 
   (() => {
     /* ── Scroll-activated entries ──────────────────────────────────────── */

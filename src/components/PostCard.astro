@@ -13,18 +13,14 @@ const { title, description, href, cover, date, tags = [] } = Astro.props;
 
 <article class="portfolio-card">
   <a class="portfolio-card-link" href={href}>
-    {cover && <img src={cover} alt={title} class="portfolio-card-cover" />}
+    {cover && <img src={cover} alt="" class="portfolio-card-cover" loading="lazy" />}
     <div class="portfolio-card-body">
-      <div class="portfolio-card-header">
-        <h3 class="portfolio-card-title">{title}</h3>
-        <span class="portfolio-card-role">{date}</span>
-      </div>
+      <p class="meta-mono">{date}</p>
+      <h3 class="portfolio-card-title">{title}</h3>
       <p class="portfolio-card-description">{description}</p>
       {tags.length > 0 && (
-        <div class="portfolio-card-tags">
-          {tags.map((tag) => (
-            <span class="pill pill-muted">{tag}</span>
-          ))}
+        <div class="hashtags">
+          {tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
         </div>
       )}
     </div>

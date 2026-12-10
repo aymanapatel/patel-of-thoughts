@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:browser": "vitest run --browser",
-    "preview:og": "node scripts/preview-og.mjs"
+    "preview:og": "node scripts/preview-og.mjs",
+    "format": "biome format --write .",
+    "format:check": "biome format ."
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -29,6 +31,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitest/browser": "^2.1.4",

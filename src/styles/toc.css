@@ -44,8 +44,11 @@
 
 .toc-title {
   margin: 0;
-  font-size: var(--font-size-base);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
 }
 
 .toc-panel {
@@ -91,6 +94,7 @@
   display: block;
   padding: var(--space-xs) var(--space-sm);
   font-size: var(--font-size-sm);
+  line-height: 1.45;
   color: var(--color-text-secondary);
   border-left: 2px solid transparent;
   transition: all var(--transition-fast);

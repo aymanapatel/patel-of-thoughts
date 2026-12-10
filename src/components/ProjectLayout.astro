@@ -38,37 +38,38 @@ function formatDate(date: Date): string {
     <div class="post-layout">
       <div class="post-main">
         <header class="post-header">
-          <h1 class="post-title">{project.data.title}</h1>
-
           <div class="post-metadata">
-            <time datetime={project.data.date.toISOString()} class="text-secondary">
+            <time datetime={project.data.date.toISOString()}>
               {formatDate(project.data.date)}
             </time>
 
             {remarkPluginFrontmatter?.minutesRead && (
               <>
-                <span class="text-secondary">•</span>
-                <span class="text-secondary">{remarkPluginFrontmatter.minutesRead}</span>
+                <span aria-hidden="true">·</span>
+                <span>{remarkPluginFrontmatter.minutesRead}</span>
               </>
             )}
 
             {project.data.updated && (
               <>
-                <span class="text-secondary">•</span>
-                <span
-                  class="text-secondary"
-                  title={`Updated ${formatDate(project.data.updated)}`}
-                >
-                  Updated {formatDate(project.data.updated)}
+                <span aria-hidden="true">·</span>
+                <span title={`Updated ${formatDate(project.data.updated)}`}>
+                  updated {formatDate(project.data.updated)}
                 </span>
               </>
             )}
           </div>
 
+          <h1 class="post-title">{project.data.title}</h1>
+
+          {project.data.description && (
+            <p class="post-lede">{project.data.description}</p>
+          )}
+
           {project.data.tags.length > 0 && (
-            <div class="post-tags">
+            <div class="hashtags post-tags">
               {project.data.tags.map((tag) => (
-                <span class="tag">{tag}</span>
+                <span>#{tag}</span>
               ))}
             </div>
           )}
@@ -162,6 +163,7 @@ function formatDate(date: Date): string {
     }
 
     .post-layout {
+      padding-top: 3.5rem;
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-2xl);
@@ -179,13 +181,15 @@ function formatDate(date: Date): string {
     }
 
     .post-header {
+      max-width: 720px;
       margin-bottom: var(--space-2xl);
     }
 
     .post-title {
-      margin-top: 0;
-      margin-bottom: var(--space-md);
-      font-size: var(--font-size-4xl);
+      margin-top: 0.75rem;
+      margin-bottom: 0.875rem;
+      font-size: clamp(1.875rem, 4vw, 2.625rem);
+      line-height: 1.15;
     }
 
     .post-metadata {
@@ -193,16 +197,21 @@ function formatDate(date: Date): string {
       align-items: center;
       gap: var(--space-sm);
       flex-wrap: wrap;
-      font-size: var(--font-size-sm);
-      margin-bottom: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .post-lede {
+      margin: 0 0 var(--space-md);
+      font-size: var(--font-size-lg);
+      line-height: 1.6;
+      color: var(--color-text-secondary);
     }
 
     .post-tags {
-      display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+      margin-top: var(--space-md);
     }
-
     .project-actions {
       display: flex;
       flex-wrap: wrap;
@@ -226,25 +235,6 @@ function formatDate(date: Date): string {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      font-size: var(--font-size-xs);
-      color: var(--color-text-secondary);
-      transition:
-        border-color var(--transition-fast),
-        color var(--transition-fast);
-    }
-
-    .tag:hover {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      text-decoration: none;
     }
 
     .cover-image,

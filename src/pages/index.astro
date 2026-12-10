@@ -2,23 +2,29 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
 import Section from "../components/Section.astro";
-import PostCard from "../components/PostCard.astro";
+import PostRow from "../components/PostRow.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import TerminalIntroGuard from "../components/TerminalIntroGuard.astro";
+import { profile } from "../data/profile";
+import { testimonials } from "../data/testimonials";
+import { whoamiLines } from "../data/whoami";
 
 const posts = (
   await getCollection("posts", ({ data }) => !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const latestPosts = posts.slice(0, 3);
+const latestPosts = posts.slice(0, 6);
 
 const projects = (
   await getCollection("projects", ({ data }) => !data.draft)
-).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featuredProjects = projects.filter((project) => project.data.showcase);
-const otherProjects = projects.filter((project) => !project.data.showcase);
+).sort(
+  (a, b) =>
+    Number(b.data.showcase) - Number(a.data.showcase) ||
+    b.data.date.valueOf() - a.data.date.valueOf(),
+);
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("en-GB", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -28,6 +34,12 @@ function formatDate(date: Date): string {
 function shortSlug(slug: string): string {
   return slug.split("/").pop() || slug;
 }
+
+const terminalLines = [whoamiLines[0], whoamiLines[3], whoamiLines[4]];
+const statusLine = whoamiLines.find((line) => line.tag === "status");
+const aboutLines = whoamiLines.slice(1, 6);
+const testimonial = testimonials[0];
+const testimonialQuote = testimonial.quote.split(". ").slice(0, 2).join(". ") + ".";
 ---
 
 <BaseLayout
@@ -36,71 +48,73 @@ function shortSlug(slug: string): string {
   image="/favicon_21_9.png"
   navVariant="patel"
 >
-  <section class="platform-hero">
-    <div class="container platform-hero-grid">
-      <div class="platform-hero-copy">
-        <h1 class="platform-title">Patel of Thoughts
-          <br/>
-          A tech platform for learners and builders.</h1>
-        <p class="platform-tagline">
-          Long-form engineering notes, pragmatic systems thinking, and video
-          walkthroughs for people who ship.
+  <section class="container home-hero">
+    <div class="home-hero-copy">
+      <p class="eyebrow">$ cat ./README.md</p>
+      <h1>Notes on building systems that hold up in production.</h1>
+      <p class="home-lede">
+        Long-form engineering writing on Postgres, RAG, eBPF and the trade-offs you only meet at scale.
+        By Ayman Patel, full-stack and AI engineer in London.
+      </p>
+      <div class="home-actions">
+        <a class="button" href="#writing">Read the writing <span aria-hidden="true">-&gt;</span></a>
+        <a
+          class="button ghost"
+          href={profile.links.cv}
+          target="_blank"
+          rel="noreferrer"
+          onclick="window.posthog?.capture('cv_clicked')"
+        >
+          Open CV
+        </a>
+      </div>
+      <dl class="home-stats">
+        <div><dt>posts</dt><dd>{posts.length}</dd></div>
+        <div><dt>years shipping</dt><dd>6+</dd></div>
+        <div><dt>based in</dt><dd>London</dd></div>
+      </dl>
+    </div>
+
+    <div class="home-term" data-terminal="home" aria-label="whoami">
+      <TerminalIntroGuard />
+      <div class="terminal-bar" aria-hidden="true">
+        <span class="terminal-dot dot-red"></span>
+        <span class="terminal-dot dot-yellow"></span>
+        <span class="terminal-dot dot-green"></span>
+        <span class="terminal-title">root@aymanpatel:~</span>
+      </div>
+      <p class="home-term-cmd" data-step="command">
+        <span class="terminal-prompt">&gt;</span> <span data-type-text>whoami</span>
+      </p>
+      <div class="home-term-who">
+        <div class="home-term-avatar" data-step="reveal">
+          <img src="/images/ayman-patel.png" alt="Ayman Patel smiling by the sea" />
+        </div>
+        <div class="home-term-lines">
+          {terminalLines.map((line) => (
+            <p class="home-term-out" data-step="output">
+              <span class="home-term-tag">[{line.tag}]</span> <span data-type-text>{line.text}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+      {statusLine && (
+        <p class="home-term-out home-term-status" data-step="output">
+          <span class="home-term-tag">[{statusLine.tag}]</span> <span data-type-text>{statusLine.text}</span>
         </p>
-        <!-- <div class="platform-actions">
-          <a class="button" href="/blog">Read the blog</a>
-          <a
-            class="button ghost"
-            href={profile.links.youtube}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch on YouTube
-          </a>
-        </div> -->
-        <div class="platform-metrics">
-          <div class="metric">
-            <p class="metric-label">Focus</p>
-            <p class="metric-value">Engineering, AI, Product</p>
-          </div>
-          <div class="metric">
-            <p class="metric-label">Format</p>
-            <p class="metric-value">Essays, playbooks, videos</p>
-          </div>
-          <div class="metric">
-            <p class="metric-label">Cadence</p>
-            <p class="metric-value">Bi-weekly drops</p>
-          </div>
-        </div>
-      </div>
-      <div class="platform-hero-card">
-        <div class="platform-hero-card-inner">
-          <p class="card-eyebrow">Latest drop</p>
-          <h3>System design notes for modern teams</h3>
-          <p class="text-secondary">
-            Practical checklists, architecture decisions, and the tradeoffs you
-            actually hit in production.
-          </p>
-          <!-- <div class="platform-hero-links">
-            <a class="text-link" href="/blog">Browse the library</a>
-            <a
-              class="text-link"
-              href={profile.links.youtube}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Watch highlights
-            </a>
-          </div> -->
-        </div>
-      </div>
+      )}
+      <p class="home-term-cmd" data-step="reveal">
+        <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
+      </p>
     </div>
   </section>
 
-  <div class="container content-stack">
-    <Section title="Latest Blog Posts" subtitle="Fresh writing from Patel of Thought.">
-      <div class="card-grid">
+  <div class="container content-stack home-sections">
+    <Section id="writing" eyebrow="01 · writing" title="Latest posts">
+      <a slot="action" href="/blog" id="explore-posts-btn">all {posts.length} posts -&gt;</a>
+      <ul class="post-rows">
         {latestPosts.map((post) => (
-          <PostCard
+          <PostRow
             title={post.data.title}
             description={post.data.description}
             href={`/posts/${shortSlug(post.slug)}`}
@@ -109,15 +123,12 @@ function shortSlug(slug: string): string {
             tags={post.data.tags}
           />
         ))}
-      </div>
-      <div class="section-cta">
-        <a class="button ghost" href="/blog" id="explore-posts-btn">Explore all posts</a>
-      </div>
+      </ul>
     </Section>
 
-    <Section id="projects" title="Projects" subtitle="Work that goes deep.">
-      <div class="card-grid">
-        {featuredProjects.map((project) => (
+    <Section id="projects" eyebrow="02 · projects" title="Things I've built">
+      <div class="home-projects">
+        {projects.map((project) => (
           <ProjectCard
             title={project.data.title}
             description={project.data.description}
@@ -126,240 +137,255 @@ function shortSlug(slug: string): string {
             tags={project.data.tags}
             stack={project.data.stack}
             role={project.data.role}
-            github={project.data.github}
-            live={project.data.live}
-            embed={project.data.embed}
+            year={project.data.date.getFullYear()}
           />
         ))}
       </div>
-      {otherProjects.length > 0 && (
-        <div class="card-grid secondary-grid">
-          {otherProjects.map((project) => (
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              href={`/projects/${shortSlug(project.slug)}`}
-              cover={project.data.cover}
-              tags={project.data.tags}
-              stack={project.data.stack}
-              role={project.data.role}
-              github={project.data.github}
-              live={project.data.live}
-              embed={project.data.embed}
-            />
-          ))}
-        </div>
-      )}
     </Section>
 
-    <!-- <Section
-      title="Video Library"
-      subtitle="Deep dives, walkthroughs, and short-form engineering lessons."
-    >
-      <div class="video-grid">
-        <article class="video-card">
-          <p class="video-label">Architecture</p>
-          <h3>Breaking down real-world system designs</h3>
-          <p class="text-secondary">
-            Case studies from modern platforms, with the tradeoffs called out.
-          </p>
-          <a
-            class="text-link"
-            href={profile.links.youtube}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch the series
-          </a>
-        </article>
-        <article class="video-card">
-          <p class="video-label">AI in practice</p>
-          <h3>Shipping AI features responsibly</h3>
-          <p class="text-secondary">
-            Practical guidance on building reliable, observable AI products.
-          </p>
-          <a
-            class="text-link"
-            href={profile.links.youtube}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch the series
-          </a>
-        </article>
-        <article class="video-card">
-          <p class="video-label">Career</p>
-          <h3>Leadership, mentoring, and growth</h3>
-          <p class="text-secondary">
-            Clear frameworks for senior engineers and tech leads.
-          </p>
-          <a
-            class="text-link"
-            href={profile.links.youtube}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch the series
-          </a>
-        </article>
+    <section class="home-about" id="about">
+      <div>
+        <p class="eyebrow">03 · about</p>
+        <h2>Ayman Patel</h2>
+        {aboutLines.map((line) => <p class="home-about-line">{line.text}</p>)}
+        <a class="home-about-link" href="/me">more about me -&gt;</a>
       </div>
-      <div class="section-cta">
-        <a
-          class="button"
-          href={profile.links.youtube}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Visit the YouTube channel
-        </a>
-      </div>
-    </Section> -->
+      <figure class="home-quote">
+        <blockquote>"{testimonialQuote}"</blockquote>
+        <figcaption>
+          {testimonial.image && <img src={testimonial.image} alt="" />}
+          <span><b>{testimonial.name}</b>{testimonial.role.split("|")[0].trim()}</span>
+        </figcaption>
+      </figure>
+    </section>
   </div>
 </BaseLayout>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', function () {
-    var exploreBtn = document.getElementById('explore-posts-btn');
-    if (exploreBtn) {
-      exploreBtn.addEventListener('click', function () {
-        window.posthog?.capture('blog_explore_clicked');
-      });
-    }
+<script>
+  import { initTerminalIntros } from "../scripts/terminal-intro";
+
+  initTerminalIntros();
+
+  document.getElementById("explore-posts-btn")?.addEventListener("click", () => {
+    (window as any).posthog?.capture("blog_explore_clicked");
   });
 </script>
 
 <style>
-  .platform-hero {
-    padding: var(--space-3xl) 0 var(--space-2xl);
-  }
-
-  .platform-hero-grid {
+  .home-hero {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-2xl);
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3.5rem;
     align-items: center;
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
   }
 
-  .platform-hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
+  .home-hero h1 {
+    margin: 1.125rem 0 1.25rem;
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
   }
 
-  .platform-title {
+  .home-lede {
     margin: 0;
-    font-size: clamp(2.4rem, 4vw, 3.6rem);
-  }
-
-  .platform-tagline {
+    max-width: 56ch;
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
   }
 
-  .platform-actions {
+  .home-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-md);
+    gap: 0.75rem;
+    margin-top: var(--space-xl);
   }
 
-  .platform-metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: var(--space-lg);
-    padding-top: var(--space-md);
+  .home-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
   }
 
-  .metric {
-    background-color: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-md);
-  }
-
-  .metric-label {
-    margin: 0 0 var(--space-xs);
+  .home-stats dt {
+    font-family: var(--font-mono);
     font-size: var(--font-size-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
     color: var(--color-text-secondary);
   }
 
-  .metric-value {
-    margin: 0;
-    font-weight: 600;
+  .home-stats dd {
+    margin-top: var(--space-xs);
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
-  .platform-hero-card {
-    background: linear-gradient(140deg, #527dc6, #203c67);
-    padding: 2px;
+  .home-term {
+    background: linear-gradient(160deg, var(--color-terminal-bg), #0b1a31);
+    border: 1px solid var(--color-terminal-border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem 1.375rem 1.25rem;
+    color: var(--color-terminal-text);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .home-term .terminal-bar {
+    padding: 0 0 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .home-term .terminal-dot {
+    border-radius: 3px;
+  }
+
+  .home-term-cmd {
+    margin: 0 0 0.625rem;
+    line-height: 1.65;
+  }
+
+  .home-term-who {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  .home-term-avatar img {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-terminal-accent);
+    box-shadow: 0 0 0 0.3rem rgba(131, 170, 255, 0.12);
+  }
+
+  .home-term-out {
+    margin: 0 0 0.5rem;
+    line-height: 1.65;
+    /* Hanging indent keeps wrapped lines aligned after the "[info] " tag. */
+    padding-left: 7ch;
+    text-indent: -7ch;
+  }
+
+  .home-term-tag {
+    color: var(--color-terminal-muted);
+  }
+
+  .home-term-status,
+  .home-term-status .home-term-tag {
+    margin: 0.25rem 0 0.75rem;
+    color: var(--color-terminal-accent);
+  }
+
+  .home-term-status {
+    padding-left: 9ch;
+    text-indent: -9ch;
+  }
+
+  .home-sections {
+    gap: 4.5rem;
+  }
+
+  .home-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .home-about {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .home-about h2 {
+    margin: 0.625rem 0 1.125rem;
+  }
+
+  .home-about-line {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .home-about-link {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  .home-quote {
+    margin: 2.4rem 0 0;
+    padding: 1.75rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
     border-radius: var(--radius-lg);
   }
 
-  .platform-hero-card-inner {
-    background-color: var(--color-bg-secondary);
-    border-radius: calc(var(--radius-lg) - 2px);
-    padding: var(--space-xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  .home-quote blockquote {
+    margin: 0 0 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
 
-  .card-eyebrow {
-    margin: 0;
-    font-size: var(--font-size-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
+  .home-quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--color-text-secondary);
   }
 
-  .platform-hero-links {
-    display: flex;
-    gap: var(--space-md);
-    flex-wrap: wrap;
+  .home-quote figcaption img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
   }
 
-  .section-cta {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-lg);
+  .home-quote b {
+    display: block;
+    color: var(--color-text);
   }
 
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--space-lg);
-  }
-
-  .video-card {
-    background-color: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .video-label {
-    margin: 0;
-    font-size: var(--font-size-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--color-text-secondary);
-  }
-
-  @media (max-width: 768px) {
-    .platform-hero {
-      padding-top: var(--space-2xl);
+  @media (max-width: 900px) {
+    .home-hero,
+    .home-about {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
     }
 
-    .platform-title {
-      font-size: clamp(2.2rem, 8vw, 3rem);
+    .home-hero {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
     }
 
-    .platform-actions {
-      width: 100%;
+    .home-projects {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-stats {
+      gap: 1.5rem;
+    }
+
+    .home-term-who {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .home-term-avatar img {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .home-term-out,
+    .home-term-status {
+      padding-left: 0;
+      text-indent: 0;
     }
   }
 </style>

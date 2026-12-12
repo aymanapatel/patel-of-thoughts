@@ -312,6 +312,7 @@ Built with ❤️ using Astro, MDX, and React.
 ## Personal feed
 
 - `/feed` is a personal feed reader with full posts, destination links, photos, search, media filters, and chronological sorting.
+- `/feed#all` renders every entry without pagination; search and filters still apply.
 - `/feed/about` presents the author’s background in an editorial layout.
 - `/feed/rss.xml` contains all 204 entries with full text and locally hosted images. Publication dates are included only when an exact date was captured.
 - `/feed/posts.json` provides the normalized post archive.

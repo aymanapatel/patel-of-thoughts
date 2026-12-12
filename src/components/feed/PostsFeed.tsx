@@ -185,24 +185,36 @@ export default function PostsFeed({ posts }: Props) {
   const [filter, setFilter] = useState('all');
   const [sort, setSort] = useState('newest');
   const [limit, setLimit] = useState(12);
+  const [showAll, setShowAll] = useState(false);
   useEffect(() => {
     setQuery(new URLSearchParams(location.search).get('q') || '');
-    if (location.hash) {
+    let scrollTimer: number | undefined;
+    const handleHashChange = () => {
+      window.clearTimeout(scrollTimer);
       let id: string;
       try {
         id = decodeURIComponent(location.hash.slice(1));
       } catch {
+        setShowAll(false);
         return;
       }
+      setShowAll(id === 'all');
+      if (id === 'all') return;
       const index = posts.findIndex((post) => post.id === id);
       if (index >= 0) {
-        setLimit(index + 1);
-        window.setTimeout(
+        setLimit((current) => Math.max(current, index + 1));
+        scrollTimer = window.setTimeout(
           () => document.getElementById(id)?.scrollIntoView(),
           150,
         );
       }
-    }
+    };
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.clearTimeout(scrollTimer);
+    };
   }, [posts]);
   const filtered = useMemo(() => {
     const q = query.toLocaleLowerCase().trim();
@@ -297,7 +309,7 @@ export default function PostsFeed({ posts }: Props) {
         <span>full posts · no algorithm</span>
       </div>
       <div className="feed-entries">
-        {filtered.slice(0, limit).map((post) => (
+        {filtered.slice(0, showAll ? filtered.length : limit).map((post) => (
           <Entry
             key={post.id}
             post={post}
@@ -320,7 +332,7 @@ export default function PostsFeed({ posts }: Props) {
           </button>
         </section>
       )}
-      {limit < filtered.length && (
+      {!showAll && limit < filtered.length && (
         <button
           className="feed-load-more"
           onClick={() => setLimit((value) => value + 12)}
@@ -329,7 +341,7 @@ export default function PostsFeed({ posts }: Props) {
           <span>{filtered.length - limit} left to explore ↓</span>
         </button>
       )}
-      {filtered.length > 0 && limit >= filtered.length && (
+      {filtered.length > 0 && (showAll || limit >= filtered.length) && (
         <p className="feed-end">
           That’s the notebook for now.{' '}
           <a href="/feed/rss.xml">Keep in touch via RSS ↗</a>

@@ -140,15 +140,31 @@ const techStack = [
 <BaseLayout title="Ayman Patel" description="A tech platform for learners and builders." image="/favicon_21_9.png" navVariant="me">
   <div class="hero">
     <div class="container hero-grid">
-      <div class="hero-card">
-        <div class="hero-card-inner hero-terminal" data-terminal="me" data-anim-budget="1800">
-          <TerminalIntroGuard />
-          <div class="terminal-bar" aria-hidden="true">
-            <span class="terminal-dot dot-red"></span>
-            <span class="terminal-dot dot-yellow"></span>
-            <span class="terminal-dot dot-green"></span>
-            <span class="terminal-title">root@aymanpatel:~</span>
-             </div>
+      <div class="hero-card-stage">
+        <div class="hero-card" data-hero-card>
+          <div class="hero-card-inner hero-terminal" data-hero-inner>
+            <div
+              class="hero-face hero-face-static"
+              data-hero-face="static"
+              data-terminal="me"
+              data-anim-budget="1800"
+            >
+              <TerminalIntroGuard />
+              <div class="terminal-bar static-terminal-bar">
+                <span class="terminal-dot dot-red" aria-hidden="true"></span>
+                <span class="terminal-dot dot-yellow" aria-hidden="true"></span>
+                <span class="terminal-dot dot-green" aria-hidden="true"></span>
+                <span class="terminal-bar-host">root@aymanpatel:~</span>
+                <button
+                  type="button"
+                  class="terminal-boot"
+                  data-linux-boot
+                  title="Boot a real Alpine Linux kernel in your browser"
+                >
+                  <span class="terminal-prompt" aria-hidden="true">$</span> boot linux
+                  <span class="terminal-boot-hint">real kernel</span>
+                </button>
+              </div>
           <div class="terminal-link-groups">
             <div class="terminal-link-group">
               <p class="terminal-command" data-step="command">
@@ -240,24 +256,27 @@ const techStack = [
             ))}
           </div>
           </div>
-          <div class="terminal-boot-line" data-step="reveal" data-linux-bootline>
-            <p class="terminal-command terminal-cursor-line">
-              <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
-            </p>
-            <button type="button" class="terminal-boot" data-linux-boot>
-              <span class="terminal-prompt" aria-hidden="true">$</span> boot linux
-              <span class="terminal-boot-hint">real kernel, runs in your browser</span>
-            </button>
-          </div>
-          <div class="linux-shell" data-linux-shell hidden>
-            <div class="linux-shell-head">
-              <p class="terminal-command">
-                <span class="terminal-prompt">&gt;</span> boot linux
-              </p>
-              <button type="button" class="linux-shell-stop" data-linux-stop>poweroff</button>
+              <div class="terminal-boot-line" data-step="reveal">
+                <p class="terminal-command terminal-cursor-line">
+                  <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
+                </p>
+              </div>
             </div>
-            <p class="linux-shell-status" data-linux-status role="status" aria-live="polite"></p>
-            <div class="linux-shell-screen" data-linux-screen></div>
+
+            <div class="hero-face hero-face-linux" data-hero-face="linux" data-linux-shell hidden>
+              <div class="terminal-bar linux-terminal-bar">
+                <span class="terminal-dot dot-red" aria-hidden="true"></span>
+                <span class="terminal-dot dot-yellow" aria-hidden="true"></span>
+                <span class="terminal-dot dot-green" aria-hidden="true"></span>
+                <span class="terminal-bar-host">ayman@unkernel:~</span>
+                <div class="linux-shell-controls">
+                  <button type="button" class="linux-shell-toggle" data-linux-toggle hidden>replay</button>
+                  <button type="button" class="linux-shell-stop" data-linux-stop>poweroff</button>
+                </div>
+              </div>
+              <p class="linux-shell-status" data-linux-status role="status" aria-live="polite"></p>
+              <div class="linux-shell-screen" data-linux-screen></div>
+            </div>
           </div>
         </div>
       </div>
@@ -487,10 +506,155 @@ const techStack = [
     padding: var(--space-lg) var(--space-lg) var(--space-xl);
   }
 
-  .hero-card {
+  .hero-card-stage {
     width: 100%;
     max-width: 1080px;
     margin: 0 auto;
+    perspective: 1800px;
+    perspective-origin: 50% 45%;
+  }
+
+  .hero-card {
+    width: 100%;
+    margin: 0 auto;
+    transform-origin: center center;
+    transition:
+      background 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .hero-card[data-mode='linux'] {
+    background: linear-gradient(140deg, #83aaff, #2b4d82 55%, #1d355a);
+    box-shadow: 0 28px 80px rgba(34, 86, 196, 0.22);
+  }
+
+  .hero-card.is-flipping {
+    will-change: transform, filter;
+    pointer-events: none;
+  }
+
+  .hero-card.is-flipping .hero-card-inner.hero-terminal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(179, 206, 255, 0.12) 50%,
+      transparent 80%
+    );
+  }
+
+  .hero-card.is-flip-out-fwd {
+    animation: heroCardFlipOutFwd 220ms cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+  }
+
+  .hero-card.is-flip-in-fwd {
+    animation: heroCardFlipInFwd 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-card.is-flip-out-rev {
+    animation: heroCardFlipOutRev 220ms cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+  }
+
+  .hero-card.is-flip-in-rev {
+    animation: heroCardFlipInRev 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes heroCardFlipOutFwd {
+    from {
+      transform: rotateY(0deg) scale(1);
+      filter: brightness(1);
+    }
+    to {
+      transform: rotateY(90deg) scale(0.95);
+      filter: brightness(0.76);
+    }
+  }
+
+  @keyframes heroCardFlipInFwd {
+    from {
+      transform: rotateY(-90deg) scale(0.95);
+      filter: brightness(0.76);
+    }
+    to {
+      transform: rotateY(0deg) scale(1);
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes heroCardFlipOutRev {
+    from {
+      transform: rotateY(0deg) scale(1);
+      filter: brightness(1);
+    }
+    to {
+      transform: rotateY(-90deg) scale(0.95);
+      filter: brightness(0.76);
+    }
+  }
+
+  @keyframes heroCardFlipInRev {
+    from {
+      transform: rotateY(90deg) scale(0.95);
+      filter: brightness(0.76);
+    }
+    to {
+      transform: rotateY(0deg) scale(1);
+      filter: brightness(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card.is-flip-out-fwd,
+    .hero-card.is-flip-out-rev {
+      animation: heroCardFadeOut 140ms ease-in forwards;
+    }
+
+    .hero-card.is-flip-in-fwd,
+    .hero-card.is-flip-in-rev {
+      animation: heroCardFadeIn 180ms ease-out forwards;
+    }
+  }
+
+  @keyframes heroCardFadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes heroCardFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-face {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-height: 0;
+  }
+
+  .hero-face[hidden] {
+    display: none;
+  }
+
+  .hero-face-linux {
+    gap: var(--space-xs);
+  }
+
+  .hero-card[data-mode='linux'] .hero-card-inner.hero-terminal {
+    padding: var(--space-lg);
   }
 
   .terminal-whoami {
@@ -757,23 +921,31 @@ const techStack = [
     margin: 0;
   }
 
-  .terminal-boot-line[hidden],
-  .linux-shell[hidden] {
+  .terminal-boot-line[hidden] {
     display: none;
   }
 
+  .linux-shell-stop:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
   .terminal-boot,
-  .linux-shell-stop {
+  .linux-shell-stop,
+  .linux-shell-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.75rem;
+    gap: 0.45rem;
+    padding: 0.25rem 0.65rem;
     border: 1px dashed var(--color-terminal-border);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--color-terminal-text);
     font: inherit;
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition:
       border-color var(--transition-fast),
@@ -781,36 +953,61 @@ const techStack = [
       color var(--transition-fast);
   }
 
+  .terminal-boot {
+    margin-left: auto;
+  }
+
   .terminal-boot:hover,
   .terminal-boot:focus-visible,
   .linux-shell-stop:hover,
-  .linux-shell-stop:focus-visible {
+  .linux-shell-stop:focus-visible,
+  .linux-shell-toggle:hover,
+  .linux-shell-toggle:focus-visible {
     border-style: solid;
     border-color: var(--color-terminal-accent);
     background: rgba(100, 149, 255, 0.12);
   }
 
+  .linux-shell-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .linux-shell-toggle[hidden] {
+    display: none;
+  }
+
   .terminal-boot-hint {
     color: var(--color-terminal-muted);
+    font-size: 0.7rem;
+  }
+
+  .hero-terminal .static-terminal-bar {
+    padding: 0 0 0.75rem;
+    margin-bottom: var(--space-xs);
+    min-height: 2.15rem;
+  }
+
+  .hero-terminal .linux-terminal-bar {
+    padding: 0 0 0.65rem;
+    margin-bottom: 0;
+    min-height: 2.15rem;
+  }
+
+  .terminal-bar-host {
+    margin-left: 0.35rem;
     font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-terminal-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .linux-shell {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    margin-top: var(--space-sm);
-  }
-
-  .linux-shell-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-  }
-
-  .linux-shell-head .terminal-command {
-    margin: 0;
+  .linux-terminal-bar .linux-shell-controls {
+    margin-left: auto;
   }
 
   .linux-shell-status {
@@ -829,23 +1026,307 @@ const techStack = [
   }
 
   .linux-shell-screen {
-    height: 22rem;
-    padding: var(--space-sm);
+    height: clamp(30rem, calc(100svh - 14.5rem), 34.5rem);
+    padding: 0;
     border: 1px solid var(--color-terminal-border);
     border-radius: var(--radius-sm);
     background: var(--color-terminal-bg);
     overflow: hidden;
   }
 
-  .linux-shell-screen:empty {
-    display: none;
+  .linux-shell-screen :global(.tmux-layout) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--color-terminal-bg);
+    font-family: var(--font-mono);
+  }
+
+  .linux-shell-screen :global(.tmux-panes) {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .linux-shell-screen :global(.tmux-left) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    border-right: 1px solid var(--color-terminal-border);
+    background: #0b1b33;
+  }
+
+  .linux-shell-screen :global(.tmux-pane) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .linux-shell-screen :global(.tmux-avatar-pane) {
+    flex: 0 0 auto;
+    border-bottom: 1px solid var(--color-terminal-border);
+  }
+
+  .linux-shell-screen :global(.tmux-pane-bar) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    background: #081529;
+    border-bottom: 1px solid rgba(42, 70, 117, 0.75);
+    color: var(--color-terminal-muted);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .linux-shell-screen :global(.tmux-pane-id) {
+    font-weight: 600;
+    color: var(--color-terminal-text);
+  }
+
+  .linux-shell-screen :global(.tmux-pane-bar-active .tmux-pane-id) {
+    color: var(--color-terminal-accent);
+  }
+
+  .linux-shell-screen :global(.tmux-pane-meta) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .linux-shell-screen :global(.tmux-avatar-term) {
+    height: 9.2rem;
+    padding: 0.35rem 0.45rem 0.15rem;
+    background: var(--color-terminal-bg);
+    overflow: hidden;
+  }
+
+  .linux-shell-screen :global(.tmux-avatar-term .xterm-viewport) {
+    overflow: hidden !important;
+  }
+
+  .linux-shell-screen :global(.tmux-avatar-caption) {
+    margin: 0;
+    padding: 0.2rem 0.5rem 0.45rem;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--color-terminal-muted);
+    background: var(--color-terminal-bg);
+    white-space: nowrap;
+  }
+
+  .linux-shell-screen :global(.tmux-dot) {
+    display: inline-block;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-terminal-accent);
+    box-shadow: 0 0 6px var(--color-terminal-accent);
+    vertical-align: middle;
+  }
+
+  .linux-shell-screen :global(.tmux-avatar-controls) {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 0.35rem;
+    padding: 0 0.5rem 0.5rem;
+    background: var(--color-terminal-bg);
+  }
+
+  .linux-shell-screen :global(.tmux-links-pane) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-terminal-border) transparent;
+  }
+
+  .linux-shell-screen :global(.tmux-links-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.45rem 0.5rem 0.55rem;
+  }
+
+  .linux-shell-screen :global(.tmux-cmd-trigger) {
+    background: transparent;
+    border: 0;
+    padding: 0.12rem 0;
+    margin-top: 0.12rem;
+    color: var(--color-terminal-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .linux-shell-screen :global(.tmux-cmd-trigger:hover) {
+    color: var(--color-terminal-text);
+  }
+
+  .linux-shell-screen :global(.tmux-prompt) {
+    color: var(--color-terminal-accent);
+    font-weight: 700;
+  }
+
+  .linux-shell-screen :global(.tmux-link-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.32rem;
+  }
+
+  .linux-shell-screen :global(.tmux-btn) {
+    min-width: 0;
+    padding: 0.3rem 0.42rem;
+    border: 1px solid var(--color-terminal-border);
+    border-radius: 3px;
+    background: rgba(100, 149, 255, 0.1);
+    color: var(--color-terminal-text);
+    font: inherit;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .linux-shell-screen :global(.tmux-btn:hover:not(:disabled)),
+  .linux-shell-screen :global(.tmux-btn:focus-visible) {
+    background: var(--color-terminal-accent);
+    border-color: var(--color-terminal-accent);
+    color: var(--color-terminal-on-accent);
+    outline: none;
+  }
+
+  .linux-shell-screen :global(.tmux-btn:disabled) {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .linux-shell-screen :global(.tmux-btn-accent) {
+    color: var(--color-terminal-accent);
+  }
+
+  .linux-shell-screen :global(.tmux-btn-primary) {
+    background: var(--color-terminal-accent);
+    border-color: var(--color-terminal-accent);
+    color: var(--color-terminal-on-accent);
+    font-weight: 600;
+  }
+
+  .linux-shell-screen :global(.tmux-btn-primary:hover) {
+    background: var(--color-terminal-hover);
+    border-color: var(--color-terminal-hover);
+    color: var(--color-terminal-on-accent);
+  }
+
+  .linux-shell-screen :global(.tmux-btn-span) {
+    grid-column: 1 / -1;
+  }
+
+  .linux-shell-screen :global(.tmux-shell-pane) {
+    background: var(--color-terminal-bg);
+  }
+
+  .linux-shell-screen :global(.tmux-shell-term) {
+    flex: 1;
+    min-height: 0;
+    padding: 0.45rem 0.55rem;
+    overflow: hidden;
+  }
+
+  .linux-shell-screen :global(.tmux-statusbar) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    background: #071324;
+    border-top: 1px solid var(--color-terminal-border);
+    color: var(--color-terminal-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .linux-shell-screen :global(.tmux-status-left) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .linux-shell-screen :global(.tmux-session) {
+    padding: 0.05rem 0.35rem;
+    border-radius: 2px;
+    background: var(--color-terminal-accent);
+    color: var(--color-terminal-on-accent);
+    font-weight: 700;
+  }
+
+  .linux-shell-screen :global(.tmux-win.is-active) {
+    color: var(--color-terminal-text);
+    font-weight: 600;
+  }
+
+  .linux-shell-screen :global(.tmux-status-right) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 760px) {
+    .linux-shell-screen {
+      height: 34rem;
+    }
+
+    .linux-shell-screen :global(.tmux-panes) {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .linux-shell-screen :global(.tmux-left) {
+      flex-direction: row;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-terminal-border);
+    }
+
+    .linux-shell-screen :global(.tmux-avatar-pane) {
+      width: 10.5rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-terminal-border);
+    }
+
+    .linux-shell-screen :global(.tmux-avatar-term) {
+      height: 6.4rem;
+    }
+
+    .linux-shell-screen :global(.tmux-avatar-caption) {
+      display: none;
+    }
+
+    .linux-shell-screen :global(.tmux-status-right) {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {
-    .linux-shell-screen {
-      height: 18rem;
-    }
-
     .terminal-boot-hint {
       display: none;
     }
@@ -1268,22 +1749,149 @@ const techStack = [
   initTerminalIntros();
 
   (() => {
-    /* ── Live Linux shell, loaded only on demand ───────────────────────── */
+    /* ── Live Linux shell inside the same hero card via 3D card flip ───── */
+    const heroCard = document.querySelector<HTMLElement>('[data-hero-card]');
+    const heroInner = document.querySelector<HTMLElement>('[data-hero-inner]');
+    const staticFace = document.querySelector<HTMLElement>('[data-hero-face="static"]');
+    const linuxFace = document.querySelector<HTMLElement>('[data-hero-face="linux"]');
     const bootButton = document.querySelector<HTMLButtonElement>('[data-linux-boot]');
-    const bootLine = document.querySelector<HTMLElement>('[data-linux-bootline]');
-    const pane = document.querySelector<HTMLElement>('[data-linux-shell]');
-    if (!bootButton || !bootLine || !pane) return;
+    const statusEl = linuxFace?.querySelector<HTMLElement>('[data-linux-status]');
+    if (!heroCard || !heroInner || !staticFace || !linuxFace || !bootButton) return;
+
+    const FLIP_CLASSES = [
+      'is-flipping',
+      'is-flip-out-fwd',
+      'is-flip-in-fwd',
+      'is-flip-out-rev',
+      'is-flip-in-rev',
+    ] as const;
+
+    let flipChain = Promise.resolve();
+    let flipping = false;
+    let shellActive = false;
+
+    const runAnim = (el: HTMLElement, className: string, fallbackMs: number) =>
+      new Promise<void>((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          el.removeEventListener('animationend', onEnd);
+          resolve();
+        };
+        const onEnd = (e: AnimationEvent) => {
+          if (e.target === el) finish();
+        };
+        el.addEventListener('animationend', onEnd);
+        const timer = window.setTimeout(finish, fallbackMs);
+        el.classList.add(className);
+      });
+
+    const flipCard = (direction: 'fwd' | 'rev', atMidpoint: () => void) => {
+      const task = flipChain.then(async () => {
+        flipping = true;
+        const outClass = direction === 'fwd' ? 'is-flip-out-fwd' : 'is-flip-out-rev';
+        const inClass = direction === 'fwd' ? 'is-flip-in-fwd' : 'is-flip-in-rev';
+
+        heroCard.classList.remove(...FLIP_CLASSES);
+        heroCard.classList.add('is-flipping');
+
+        await runAnim(heroCard, outClass, 320);
+        atMidpoint();
+        heroInner.scrollTop = 0;
+        heroCard.classList.remove(outClass);
+        void heroCard.offsetWidth;
+        await runAnim(heroCard, inClass, 420);
+
+        heroCard.classList.remove(...FLIP_CLASSES);
+        flipping = false;
+      });
+      flipChain = task.catch(() => {
+        heroCard.classList.remove(...FLIP_CLASSES);
+        flipping = false;
+      });
+      return task;
+    };
 
     bootButton.addEventListener('click', async () => {
-      bootLine.hidden = true;
-      pane.hidden = false;
+      if (flipping || shellActive) return;
+      shellActive = true;
       (window as { posthog?: { capture(event: string): void } }).posthog?.capture('linux_shell_booted');
-      const { mountLinuxShell } = await import('../scripts/linux-shell');
-      mountLinuxShell(pane, () => {
-        pane.hidden = true;
-        bootLine.hidden = false;
-        bootButton.focus();
+
+      const modulePromise = import('../scripts/linux-shell');
+      let resolvedModule: typeof import('../scripts/linux-shell') | null = null;
+      modulePromise.then(
+        (mod) => {
+          resolvedModule = mod;
+        },
+        () => {},
+      );
+
+      let handle: { refit(): void } | undefined;
+      const mountNow = (
+        mountLinuxShell: typeof import('../scripts/linux-shell').mountLinuxShell,
+      ) => {
+        handle = mountLinuxShell(linuxFace, (cleanupDom) => {
+          void flipCard('rev', () => {
+            cleanupDom();
+            linuxFace.hidden = true;
+            staticFace.hidden = false;
+            delete heroCard.dataset.mode;
+          }).then(() => {
+            shellActive = false;
+            bootButton.focus({ preventScroll: true });
+          });
+        });
+      };
+
+      await flipCard('fwd', () => {
+        staticFace.hidden = true;
+        linuxFace.hidden = false;
+        heroCard.dataset.mode = 'linux';
+        if (statusEl) {
+          statusEl.textContent = 'loading Linux runtime…';
+          statusEl.dataset.tone = 'info';
+        }
+        if (resolvedModule) {
+          mountNow(resolvedModule.mountLinuxShell);
+        }
       });
+
+      if (!handle) {
+        try {
+          const mod = await modulePromise;
+          mountNow(mod.mountLinuxShell);
+        } catch (err) {
+          console.error(err);
+          if (statusEl) {
+            statusEl.textContent = `Failed to load Linux shell: ${err instanceof Error ? err.message : String(err)}`;
+            statusEl.dataset.tone = 'error';
+          }
+          const stopBtn = linuxFace.querySelector<HTMLButtonElement>('[data-linux-stop]');
+          if (stopBtn) {
+            stopBtn.textContent = 'close';
+            stopBtn.addEventListener(
+              'click',
+              () => {
+                void flipCard('rev', () => {
+                  linuxFace.hidden = true;
+                  staticFace.hidden = false;
+                  delete heroCard.dataset.mode;
+                  stopBtn.textContent = 'poweroff';
+                }).then(() => {
+                  shellActive = false;
+                  bootButton.focus({ preventScroll: true });
+                });
+              },
+              { once: true },
+            );
+          }
+          return;
+        }
+      }
+
+      requestAnimationFrame(() => handle?.refit());
     });
   })();
 

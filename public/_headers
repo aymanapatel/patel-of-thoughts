@@ -8,3 +8,9 @@
 /projects/*/og.png
   Content-Type: image/png
   Cache-Control: public, max-age=86400
+
+/distros/*
+  Cache-Control: public, max-age=604800
+
+/os/lib/*
+  Cache-Control: public, max-age=604800

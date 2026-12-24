@@ -1,145 +1,149 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../components/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import PostCard from "../components/PostCard.astro";
-import { profile } from "../data/profile";
-import { testimonials } from "../data/testimonials";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import TerminalIntroGuard from '../components/TerminalIntroGuard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { profile } from '../data/profile';
+import { testimonials } from '../data/testimonials';
+import { whoamiLines } from '../data/whoami';
 
-const projects = await getCollection("projects", ({ data }) => !data.draft);
+const projects = (
+  await getCollection('projects', ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const featuredProjects = projects.filter((project) => project.data.showcase);
 const otherProjects = projects.filter((project) => !project.data.showcase);
 
 const showcasePosts = (
-  await getCollection("posts", ({ data }) => !data.draft && data.showcase)
+  await getCollection('posts', ({ data }) => !data.draft && data.showcase)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 }
 
 function shortSlug(slug: string): string {
-  return slug.split("/").pop() || slug;
+  return slug.split('/').pop() || slug;
 }
 
 const techStack = [
   {
-    name: "Core",
+    name: 'Core',
     items: [
-      { label: "Java", icon: "java" },
-      { label: "Spring Boot", icon: "spring" },
-      { label: "React", icon: "react" },
-      { label: "TypeScript", icon: "typescript" },
-      { label: "Module Federation (micro frontends)", icon: "webpack" },
-      { label: "PostgreSQL", icon: "postgresql" },
-      { label: "AWS", icon: null },
+      { label: 'Java', icon: 'java' },
+      { label: 'Spring Boot', icon: 'spring' },
+      { label: 'React', icon: 'react' },
+      { label: 'TypeScript', icon: 'typescript' },
+      { label: 'Module Federation (micro frontends)', icon: 'webpack' },
+      { label: 'PostgreSQL', icon: 'postgresql' },
+      { label: 'AWS', icon: null },
     ],
   },
   {
-    name: "Frontend",
+    name: 'Frontend',
     items: [
-      { label: "React", icon: "react" },
-      { label: "TypeScript", icon: "typescript" },
-      { label: "Redux Toolkit", icon: "redux" },
-      { label: "RTK Query", icon: "redux" },
-      { label: "Next.js", icon: "nextjs" },
-      { label: "Vite", icon: "vitejs" },
-      { label: "Webpack", icon: "webpack" },
-      { label: "Module Federation", icon: "webpack" },
-      { label: "Figma", icon: "figma" },
+      { label: 'React', icon: 'react' },
+      { label: 'TypeScript', icon: 'typescript' },
+      { label: 'Redux Toolkit', icon: 'redux' },
+      { label: 'RTK Query', icon: 'redux' },
+      { label: 'Next.js', icon: 'nextjs' },
+      { label: 'Vite', icon: 'vitejs' },
+      { label: 'Webpack', icon: 'webpack' },
+      { label: 'Module Federation', icon: 'webpack' },
+      { label: 'Figma', icon: 'figma' },
     ],
   },
   {
-    name: "Backend",
+    name: 'Backend',
     items: [
-      { label: "Spring", icon: "spring" },
-      { label: "Spring Data JPA", icon: "spring" },
-      { label: "Hibernate", icon: "hibernate" },
-      { label: "Java", icon: "java" },
-      { label: "Python", icon: "python" },
-      { label: "Go", icon: "go" },
-      { label: "FastAPI", icon: "fastapi" },
-      { label: "Django", icon: "django" },
-      { label: "Quarkus", icon: "quarkus" },
-      { label: "REST APIs", icon: null },
-      { label: "Microservices", icon: null },
-      { label: "Event Sourcing", icon: null },
-      { label: "CQRS", icon: null },
+      { label: 'Spring', icon: 'spring' },
+      { label: 'Spring Data JPA', icon: 'spring' },
+      { label: 'Hibernate', icon: 'hibernate' },
+      { label: 'Java', icon: 'java' },
+      { label: 'Python', icon: 'python' },
+      { label: 'Go', icon: 'go' },
+      { label: 'FastAPI', icon: 'fastapi' },
+      { label: 'Django', icon: 'django' },
+      { label: 'Quarkus', icon: 'quarkus' },
+      { label: 'REST APIs', icon: null },
+      { label: 'Microservices', icon: null },
+      { label: 'Event Sourcing', icon: null },
+      { label: 'CQRS', icon: null },
     ],
   },
   {
-    name: "Databases & Events",
+    name: 'Databases & Events',
     items: [
-      { label: "PostgreSQL", icon: "postgresql" },
-      { label: "Oracle", icon: "oracle" },
-      { label: "MongoDB", icon: "mongodb" },
-      { label: "Redis", icon: "redis" },
-      { label: "Kafka", icon: "apachekafka" },
-      { label: "RabbitMQ", icon: "rabbitmq" },
-      { label: "Debezium", icon: null },
-      { label: "CDC", icon: null },
+      { label: 'PostgreSQL', icon: 'postgresql' },
+      { label: 'Oracle', icon: 'oracle' },
+      { label: 'MongoDB', icon: 'mongodb' },
+      { label: 'Redis', icon: 'redis' },
+      { label: 'Kafka', icon: 'apachekafka' },
+      { label: 'RabbitMQ', icon: 'rabbitmq' },
+      { label: 'Debezium', icon: null },
+      { label: 'CDC', icon: null },
     ],
   },
   {
-    name: "Cloud & DevOps",
+    name: 'Cloud & DevOps',
     items: [
-      { label: "AWS", icon: null },
-      { label: "Docker", icon: "docker" },
-      { label: "Kubernetes", icon: "kubernetes" },
-      { label: "Terraform", icon: "terraform" },
-      { label: "Localstack", icon: null },
-      { label: "Jenkins", icon: "jenkins" },
-      { label: "Gradle", icon: "gradle" },
+      { label: 'AWS', icon: null },
+      { label: 'Docker', icon: 'docker' },
+      { label: 'Kubernetes', icon: 'kubernetes' },
+      { label: 'Terraform', icon: 'terraform' },
+      { label: 'Localstack', icon: null },
+      { label: 'Jenkins', icon: 'jenkins' },
+      { label: 'Gradle', icon: 'gradle' },
     ],
   },
   {
-    name: "AI / ML",
+    name: 'AI / ML',
     items: [
-      { label: "PyTorch", icon: "pytorch" },
-      { label: "LLM APIs", icon: null },
-      { label: "Langchain", icon: null },
-      { label: "Llamaindex", icon: null },
-      { label: "Chroma", icon: null },
-      { label: "RAG", icon: null },
-      { label: "Vector Databases", icon: null },
-      { label: "Transformers", icon: null },
-      { label: "LoRA", icon: null },
-      { label: "Pandas", icon: "pandas" },
-      { label: "DuckDB", icon: "duckdb" },
-      { label: "Parquet", icon: null },
+      { label: 'PyTorch', icon: 'pytorch' },
+      { label: 'LLM APIs', icon: null },
+      { label: 'Langchain', icon: null },
+      { label: 'Llamaindex', icon: null },
+      { label: 'Chroma', icon: null },
+      { label: 'RAG', icon: null },
+      { label: 'Vector Databases', icon: null },
+      { label: 'Transformers', icon: null },
+      { label: 'LoRA', icon: null },
+      { label: 'Pandas', icon: 'pandas' },
+      { label: 'DuckDB', icon: 'duckdb' },
+      { label: 'Parquet', icon: null },
     ],
   },
   {
-    name: "Observability & Testing",
+    name: 'Observability & Testing',
     items: [
-      { label: "Grafana", icon: "grafana" },
-      { label: "Prometheus", icon: "prometheus" },
-      { label: "Splunk", icon: null },
-      { label: "Dynatrace", icon: "dynatrace" },
-      { label: "OpenTelemetry", icon: "opentelemetry" },
-      { label: "eBPF", icon: null },
-      { label: "JUnit", icon: "junit" },
-      { label: "Jest", icon: null },
-      { label: "RTL", icon: "react" },
-      { label: "Cypress", icon: null },
-      { label: "Playwright", icon: "playwright" },
-      { label: "Testcontainers", icon: null },
+      { label: 'Grafana', icon: 'grafana' },
+      { label: 'Prometheus', icon: 'prometheus' },
+      { label: 'Splunk', icon: null },
+      { label: 'Dynatrace', icon: 'dynatrace' },
+      { label: 'OpenTelemetry', icon: 'opentelemetry' },
+      { label: 'eBPF', icon: null },
+      { label: 'JUnit', icon: 'junit' },
+      { label: 'Jest', icon: null },
+      { label: 'RTL', icon: 'react' },
+      { label: 'Cypress', icon: null },
+      { label: 'Playwright', icon: 'playwright' },
+      { label: 'Testcontainers', icon: null },
     ],
   },
   {
-    name: "Workflow tools, Product Analytics and CDNs",
+    name: 'Workflow tools, Product Analytics and CDNs',
     items: [
-      { label: "Camunda", icon: null },
+      { label: 'Camunda', icon: null },
 
-      { label: "Mixpanel", icon: null },
-      { label: "Cloudflare", icon: "cloudflare" },
-      { label: "Akamai", icon: null },
-      { label: "Posthog", icon: null },
+      { label: 'Mixpanel', icon: null },
+      { label: 'Cloudflare', icon: 'cloudflare' },
+      { label: 'Akamai', icon: null },
+      { label: 'Posthog', icon: null },
     ],
   },
 ];
@@ -149,96 +153,107 @@ const techStack = [
   <div class="hero">
     <div class="container hero-grid">
       <div class="hero-card">
-        <aside class="hero-profile" aria-label="Ayman Patel">
-          <div class="hero-profile-photo">
-            <img src="/images/ayman-patel.png" alt="Ayman Patel smiling by the sea" />
-          </div>
-          <div class="hero-profile-details">
-            <p class="hero-profile-label">Ayman Patel</p>
-            <p class="hero-profile-status"><span aria-hidden="true"></span> Open to senior full-stack roles · London</p>
-          </div>
-        </aside>
-        <div class="hero-card-inner hero-terminal">
+        <div class="hero-card-inner hero-terminal" data-terminal="me" data-anim-budget="1800">
+          <TerminalIntroGuard />
           <div class="terminal-bar" aria-hidden="true">
             <span class="terminal-dot dot-red"></span>
             <span class="terminal-dot dot-yellow"></span>
             <span class="terminal-dot dot-green"></span>
             <span class="terminal-title">root@aymanpatel:~</span>
              </div>
-          <p class="terminal-muted">[system] boot sequence complete.</p>
-          <p class="terminal-muted">[system] interface loaded in silent mode.</p>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> whoami
-          </p>
-          <p class="terminal-info">
-            [info] {profile.role}. {profile.tagline}
-          </p>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> open /socials
-          </p>
-          <div class="terminal-socials" aria-label="Social links">
-            <a
-              class="terminal-button"
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'github' })"
-            >
-              <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z"/>
-              </svg>
-              GitHub
-            </a>
-            <a
-              class="terminal-button"
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'linkedin' })"
-            >
-              <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z"/>
-              </svg>
-              LinkedIn
-            </a>
-            <a
-              class="terminal-button"
-              href={profile.links.twitter}
-              target="_blank"
-              rel="noreferrer"
-              onclick="window.posthog?.capture('social_link_clicked', { platform: 'x' })"
-            >
-              X
-            </a>
-            <!-- <a
-              class="terminal-button"
-              href={profile.links.youtube}
-              target="_blank"
-              rel="noreferrer"
-            >
-              YouTube
-            </a> -->
+          <div class="terminal-link-groups">
+            <div class="terminal-link-group">
+              <p class="terminal-command" data-step="command">
+                <span class="terminal-prompt">&gt;</span> <span data-type-text data-typo="open /socails">open /socials</span>
+              </p>
+              <div class="terminal-socials" aria-label="Social links" data-step="reveal">
+                <a
+                  class="terminal-button"
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'github' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z"/>
+                  </svg>
+                  GitHub
+                </a>
+                <a
+                  class="terminal-button"
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'linkedin' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z"/>
+                  </svg>
+                  LinkedIn
+                </a>
+                <a
+                  class="terminal-button"
+                  href={profile.links.twitter}
+                  target="_blank"
+                  rel="noreferrer"
+                  onclick="window.posthog?.capture('social_link_clicked', { platform: 'x' })"
+                >
+                  <svg class="terminal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+                  </svg>
+                  <span class="terminal-handle">@ayman_alderson</span>
+                </a>
+                <!-- <a
+                  class="terminal-button"
+                  href={profile.links.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube
+                </a> -->
+              </div>
+            </div>
+            <div class="terminal-link-group">
+              <p class="terminal-command" data-step="command">
+                <span class="terminal-prompt">&gt;</span> <span data-type-text data-typo="open /protfolio">open /portfolio</span>
+              </p>
+              <div class="terminal-actions" aria-label="Portfolio links" data-step="reveal">
+                <a class="terminal-action" href={profile.links.blog}>
+                  Blog
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="terminal-action" href="/me#projects">
+                  Projects
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="terminal-action terminal-action-light" href={profile.links.cv} target="_blank" rel="noreferrer"
+                   onclick="window.posthog?.capture('cv_clicked')">
+                  Open CV
+                  <span class="button-arrow" aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <p class="terminal-command">
-            <span class="terminal-prompt">&gt;</span> open /portfolio
+          <p class="terminal-command" data-step="command">
+            <span class="terminal-prompt">&gt;</span> <span data-type-text>whoami</span>
           </p>
-          <div class="terminal-actions" aria-label="Portfolio links">
-            <a class="terminal-action" href={profile.links.blog}>
-              Blog
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
-            <a class="terminal-action" href="/me#projects">
-              Projects
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
-            <a class="terminal-action terminal-action-light" href={profile.links.cv} target="_blank" rel="noreferrer"
-               onclick="window.posthog?.capture('cv_clicked')">
-              Open CV
-              <span class="button-arrow" aria-hidden="true">-&gt;</span>
-            </a>
+          <div class="terminal-whoami">
+          <figure class="terminal-avatar" data-step="reveal">
+            <div class="terminal-avatar-photo">
+              <img src="/images/ayman-patel.png" alt="Ayman Patel smiling by the sea" />
+            </div>
+            <figcaption class="terminal-avatar-status"><span aria-hidden="true"></span> Open to senior full-stack roles · London</figcaption>
+          </figure>
+          <div class="terminal-output">
+            {whoamiLines.map((line) => (
+              <p class:list={["terminal-info", `terminal-${line.tag}`]} data-step="output">
+                <span class="terminal-tag">[{line.tag}]</span> <span data-type-text>{line.text}</span>
+              </p>
+            ))}
           </div>
-          <p class="terminal-command terminal-cursor-line">
-            <span class="terminal-prompt">&gt;</span> _
+          </div>
+          <p class="terminal-command terminal-cursor-line" data-step="reveal">
+            <span class="terminal-prompt">&gt;</span> <span class="terminal-cursor" aria-hidden="true">_</span>
           </p>
         </div>
       </div>
@@ -397,6 +412,7 @@ const techStack = [
             role={project.data.role}
             github={project.data.github}
             live={project.data.live}
+            embed={project.data.embed}
           />
         ))}
       </div>
@@ -413,6 +429,7 @@ const techStack = [
               role={project.data.role}
               github={project.data.github}
               live={project.data.live}
+              embed={project.data.embed}
             />
           ))}
         </div>
@@ -503,40 +520,33 @@ const techStack = [
     flex-direction: column;
     align-items: center;
     text-align: left;
-    padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    padding: var(--space-lg) var(--space-lg) var(--space-xl);
   }
 
   .hero-card {
     width: 100%;
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 12.5rem minmax(0, 1fr);
-    gap: var(--space-lg);
-    align-items: stretch;
   }
 
-  .hero-profile {
-    background-color: var(--color-terminal-bg);
-    background-image:
-      linear-gradient(rgba(11, 27, 51, 0.45), rgba(11, 27, 51, 0.45)),
-      url('/images/network-background.webp');
-    background-size: cover;
-    background-position: center;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: var(--radius-md);
-    box-shadow:
-      0 28px 70px rgba(0, 0, 0, 0.4),
-      inset 0 0 0 1px rgba(131, 170, 255, 0.06);
-    padding: var(--space-md);
+  .terminal-whoami {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-xs);
+  }
+
+  .terminal-avatar {
+    margin: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    gap: var(--space-md);
     text-align: center;
   }
 
-  .hero-profile-photo {
+  .terminal-avatar-photo {
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
@@ -545,37 +555,27 @@ const techStack = [
     box-shadow: 0 0 0 0.4rem rgba(131, 170, 255, 0.12);
   }
 
-  .hero-profile-photo img {
+  .terminal-avatar-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .hero-profile-label {
-    margin: var(--space-lg) 0 var(--space-xs);
-    color: var(--color-terminal-text);
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-  }
-
-  .hero-profile-details {
-    display: contents;
-  }
-
-  .hero-profile-status {
+  .terminal-avatar-status {
     margin: 0;
     color: var(--color-terminal-muted);
     font-size: var(--font-size-xs);
     line-height: 1.45;
   }
 
-  .hero-profile-status span {
+  .terminal-avatar-status span {
     display: inline-block;
     width: 0.45rem;
     height: 0.45rem;
     margin-right: 0.35rem;
     border-radius: 50%;
     background-color: var(--color-terminal-accent);
+    box-shadow: 0 0 6px var(--color-terminal-accent);
   }
 
   .hero-card-inner.hero-terminal {
@@ -594,22 +594,34 @@ const techStack = [
     gap: var(--space-sm);
     overflow: hidden;
     position: relative;
-  }
-
-  .hero-card-inner.hero-terminal::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
+    background-image:
       linear-gradient(rgba(131, 170, 255, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(131, 170, 255, 0.025) 1px, transparent 1px);
     background-size: 100% 22px, 26px 100%;
-    pointer-events: none;
+    background-attachment: local;
   }
 
-  .hero-card-inner.hero-terminal > * {
-    position: relative;
-    z-index: 1;
+  /* Keep the whole terminal frame on screen below the sticky header;
+     anything taller scrolls inside the terminal instead of the page. */
+  @media (min-width: 641px) {
+    .hero-card-inner.hero-terminal {
+      max-height: calc(100svh - 4rem - 2.5rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-terminal-border) transparent;
+    }
+  }
+
+  .terminal-link-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-xl);
+  }
+
+  @media (max-width: 900px) {
+    .terminal-link-groups {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 900px) {
@@ -656,15 +668,39 @@ const techStack = [
     font-weight: 600;
   }
 
+  .terminal-output {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
   .terminal-info {
     margin: 0;
     color: var(--color-terminal-text);
-    line-height: 1.7;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    /* Hanging indent keeps wrapped lines aligned after the "[info] " tag. */
+    padding-left: 7ch;
+    text-indent: -7ch;
+  }
+
+  .terminal-tag {
+    color: var(--color-terminal-muted);
+  }
+
+  .terminal-status,
+  .terminal-status .terminal-tag {
+    color: var(--color-terminal-accent);
+  }
+
+  .terminal-status {
+    padding-left: 9ch;
+    text-indent: -9ch;
   }
 
   .terminal-socials {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr);
     gap: var(--space-sm);
     margin: var(--space-xs) 0 var(--space-sm);
   }
@@ -676,8 +712,8 @@ const techStack = [
   }
 
   .terminal-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-sm);
     margin: var(--space-xs) 0 var(--space-sm);
   }
@@ -712,6 +748,13 @@ const techStack = [
     width: 100%;
   }
 
+  .terminal-handle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: none;
+  }
+
   .terminal-button:hover,
   .terminal-action:hover {
     background: var(--color-terminal-accent);
@@ -737,33 +780,29 @@ const techStack = [
   }
 
   @media (max-width: 640px) {
-    .hero-card {
+    .terminal-whoami {
       grid-template-columns: 1fr;
+      gap: var(--space-md);
     }
 
-    .hero-profile {
-      min-height: 10rem;
+    .terminal-avatar {
       flex-direction: row;
-      justify-content: flex-start;
-      gap: var(--space-lg);
       text-align: left;
     }
 
-    .hero-profile-photo {
-      width: 7rem;
+    .terminal-avatar-photo {
+      width: 4.5rem;
       flex-shrink: 0;
-    }
-
-    .hero-profile-details {
-      display: block;
-    }
-
-    .hero-profile-label {
-      margin: 0 0 var(--space-xs);
     }
 
     .hero-card-inner.hero-terminal {
       padding: var(--space-lg);
+    }
+
+    .terminal-info,
+    .terminal-status {
+      padding-left: 0;
+      text-indent: 0;
     }
 
     .terminal-socials {
@@ -1154,6 +1193,10 @@ const techStack = [
 </style>
 
 <script>
+  import { initTerminalIntros } from "../scripts/terminal-intro";
+
+  initTerminalIntros();
+
   (() => {
     /* ── Scroll-activated entries ──────────────────────────────────────── */
     const items = document.querySelectorAll<HTMLElement>('[data-tl-entry]');

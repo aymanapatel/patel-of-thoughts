@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  cover?: string;
+  date: string;
+  tags?: string[];
+}
+
+const { title, description, href, cover, date, tags = [] } = Astro.props;
+---
+
+<li>
+  <a class="post-row-link" href={href}>
+    <time class="post-row-date">{date}</time>
+    <div>
+      <h3 class="post-row-title">{title}</h3>
+      {description && <p class="post-row-description">{description}</p>}
+      {tags.length > 0 && (
+        <div class="hashtags">
+          {tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
+        </div>
+      )}
+    </div>
+    {cover ? (
+      <img class="post-row-cover" src={cover} alt="" loading="lazy" />
+    ) : (
+      <span class="post-row-cover post-row-cover-empty" aria-hidden="true"></span>
+    )}
+  </a>
+</li>

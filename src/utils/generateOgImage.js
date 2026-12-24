@@ -1,5 +1,5 @@
-import { Resvg } from "@resvg/resvg-js";
-import postOgImage from "./og-template/post.js";
+import { Resvg } from '@resvg/resvg-js';
+import postOgImage from './og-template/post.js';
 
 function svgBufferToPngBuffer(svg) {
   const resvg = new Resvg(svg);

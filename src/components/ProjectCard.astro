@@ -1,4 +1,10 @@
 ---
+interface ProjectEmbed {
+  href?: string;
+  image?: string;
+  alt?: string;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -7,35 +13,65 @@ interface Props {
   tags?: string[];
   stack?: string[];
   role?: string;
+  year?: number;
   github?: string;
   live?: string;
+  embed?: ProjectEmbed;
 }
 
-const { title, description, href, cover, tags = [], stack = [], role, github, live } =
-  Astro.props;
+const {
+  title,
+  description,
+  href,
+  cover,
+  tags = [],
+  stack = [],
+  role,
+  year,
+  github,
+  live,
+  embed,
+} = Astro.props;
 ---
 
 <article class="portfolio-card">
   <a class="portfolio-card-link" href={href}>
-    {cover && <img src={cover} alt={title} class="portfolio-card-cover" />}
+    {cover && <img src={cover} alt="" class="portfolio-card-cover" loading="lazy" />}
     <div class="portfolio-card-body">
-      <div class="portfolio-card-header">
-        <h3 class="portfolio-card-title">{title}</h3>
-        {role && <span class="portfolio-card-role">{role}</span>}
-      </div>
+      {(role || year) && <p class="eyebrow">{[role, year].filter(Boolean).join(" · ")}</p>}
+      <h3 class="portfolio-card-title">{title}</h3>
       <p class="portfolio-card-description">{description}</p>
       {(tags.length > 0 || stack.length > 0) && (
         <div class="portfolio-card-tags">
           {stack.map((item) => (
             <span class="pill">{item}</span>
           ))}
-          {tags.map((tag) => (
-            <span class="pill pill-muted">{tag}</span>
-          ))}
+          {stack.length === 0 &&
+            tags.map((tag) => (
+              <span class="pill pill-muted">{tag}</span>
+            ))}
         </div>
       )}
     </div>
   </a>
+  {embed?.href && embed?.image && (
+    <div class="portfolio-card-embed">
+      <a
+        href={embed.href}
+        target="_blank"
+        rel="noreferrer"
+        data-ph-project={title}
+        data-ph-link-type="peerlist"
+        onclick={`window.posthog?.capture('project_external_link_clicked', { project_title: '${title}', link_type: 'peerlist' })`}
+      >
+        <img
+          src={embed.image}
+          alt={embed.alt || title}
+          style="width: auto; height: 72px;"
+        />
+      </a>
+    </div>
+  )}
   {(github || live) && (
     <div class="portfolio-card-links">
       {github && (

@@ -1,27 +1,28 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import BaseLayout from "./BaseLayout.astro";
-import TableOfContents from "./TableOfContents";
-import ReadingProgress from "./ReadingProgress";
-import "../styles/prose.css";
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import TableOfContentsSidebar from './TableOfContentsSidebar.astro';
+import ReadingProgress from './ReadingProgress';
+import '../styles/prose.css';
 
 interface Props {
-  project: CollectionEntry<"projects">;
+  project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await project.render();
 
-const site_url = import.meta.env.PUBLIC_SITE_URL || "https://patelofthought.com";
-const site_origin = site_url.replace(/\/$/, "");
-const ogSlug = project.slug.split("/").pop() || project.slug;
+const site_url =
+  import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const site_origin = site_url.replace(/\/$/, '');
+const ogSlug = project.slug.split('/').pop() || project.slug;
 const ogImage = `${site_origin}/projects/${ogSlug}/og.png`;
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
 }
 ---
@@ -38,38 +39,82 @@ function formatDate(date: Date): string {
     <div class="post-layout">
       <div class="post-main">
         <header class="post-header">
-          <h1 class="post-title">{project.data.title}</h1>
-
           <div class="post-metadata">
-            <time datetime={project.data.date.toISOString()} class="text-secondary">
+            <time datetime={project.data.date.toISOString()}>
               {formatDate(project.data.date)}
             </time>
 
             {remarkPluginFrontmatter?.minutesRead && (
               <>
-                <span class="text-secondary">•</span>
-                <span class="text-secondary">{remarkPluginFrontmatter.minutesRead}</span>
+                <span aria-hidden="true">·</span>
+                <span>{remarkPluginFrontmatter.minutesRead}</span>
               </>
             )}
 
             {project.data.updated && (
               <>
-                <span class="text-secondary">•</span>
-                <span
-                  class="text-secondary"
-                  title={`Updated ${formatDate(project.data.updated)}`}
-                >
-                  Updated {formatDate(project.data.updated)}
+                <span aria-hidden="true">·</span>
+                <span title={`Updated ${formatDate(project.data.updated)}`}>
+                  updated {formatDate(project.data.updated)}
                 </span>
               </>
             )}
           </div>
 
+          <h1 class="post-title">{project.data.title}</h1>
+
+          {project.data.description && (
+            <p class="post-lede">{project.data.description}</p>
+          )}
+
           {project.data.tags.length > 0 && (
-            <div class="post-tags">
+            <div class="hashtags post-tags">
               {project.data.tags.map((tag) => (
-                <span class="tag">{tag}</span>
+                <span>#{tag}</span>
               ))}
+            </div>
+          )}
+
+          {((project.data.embed?.href && project.data.embed?.image) || project.data.github || project.data.live) && (
+            <div class="project-actions">
+              {project.data.embed?.href && project.data.embed?.image && (
+                <a
+                  href={project.data.embed.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="project-embed-link"
+                >
+                  <img
+                    src={project.data.embed.image}
+                    alt={project.data.embed.alt || project.data.title}
+                    style="width: auto; height: 72px;"
+                  />
+                </a>
+              )}
+              {(project.data.github || project.data.live) && (
+                <div class="project-external-links">
+                  {project.data.github && (
+                    <a
+                      href={project.data.github}
+                      class="button ghost"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {project.data.live && (
+                    <a
+                      href={project.data.live}
+                      class="button"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Live Site
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </header>
@@ -87,11 +132,7 @@ function formatDate(date: Date): string {
         </div>
       </div>
 
-      {headings.length > 0 && (
-        <aside class="post-sidebar">
-          <TableOfContents headings={headings} client:load />
-        </aside>
-      )}
+      <TableOfContentsSidebar headings={headings} />
     </div>
   </article>
 
@@ -123,6 +164,7 @@ function formatDate(date: Date): string {
     }
 
     .post-layout {
+      padding-top: 3.5rem;
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-2xl);
@@ -140,13 +182,15 @@ function formatDate(date: Date): string {
     }
 
     .post-header {
+      max-width: 720px;
       margin-bottom: var(--space-2xl);
     }
 
     .post-title {
-      margin-top: 0;
-      margin-bottom: var(--space-md);
-      font-size: var(--font-size-4xl);
+      margin-top: 0.75rem;
+      margin-bottom: 0.875rem;
+      font-size: clamp(1.875rem, 4vw, 2.625rem);
+      line-height: 1.15;
     }
 
     .post-metadata {
@@ -154,33 +198,44 @@ function formatDate(date: Date): string {
       align-items: center;
       gap: var(--space-sm);
       flex-wrap: wrap;
-      font-size: var(--font-size-sm);
-      margin-bottom: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .post-lede {
+      margin: 0 0 var(--space-md);
+      font-size: var(--font-size-lg);
+      line-height: 1.6;
+      color: var(--color-text-secondary);
     }
 
     .post-tags {
+      margin-top: var(--space-md);
+    }
+    .project-actions {
       display: flex;
-      gap: var(--space-sm);
       flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
     }
 
-    .tag {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      font-size: var(--font-size-xs);
-      color: var(--color-text-secondary);
-      transition:
-        border-color var(--transition-fast),
-        color var(--transition-fast);
+    .project-embed-link {
+      display: inline-flex;
+      line-height: 0;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
     }
 
-    .tag:hover {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      text-decoration: none;
+    .project-embed-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .project-external-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
     }
 
     .cover-image,

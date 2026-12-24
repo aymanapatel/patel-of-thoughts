@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../BaseLayout.astro';
+import Icon from './Icon.astro';
+import '../../styles/feed.css';
+import posts from '../../data/linkedin/posts.json';
+interface Props {
+  title: string;
+  active: 'posts' | 'about';
+}
+const { title, active } = Astro.props;
+const linkCount = posts.filter(
+  (post) => post.links.length || /https?:\/\//.test(post.text),
+).length;
+---
+<BaseLayout
+  title={title}
+  description="Ayman Patel’s personal feed. Short posts, useful links, things built, and lessons learned."
+  image="/favicon_21_9.png"
+>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Patel of Thought — Posts & links" href="/feed/rss.xml" />
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="container reader-shell">
+    <aside class="reader-sidebar" aria-label="Feed navigation">
+      <a class="reader-brand" href="/feed"><span class="reader-mark"><Icon name="rss" size={18} /></span><span>~/feed</span></a>
+      <p class="reader-tagline">A notebook in public.</p>
+      <div class="reader-nav-label">$ ls ./feed</div>
+      <nav class="reader-nav" aria-label="Feed sections">
+        <a href="/feed" class:list={{ selected: active === 'posts' }} aria-current={active === 'posts' ? 'page' : undefined}><Icon name="posts" size={16} /><span>Posts & links</span><small>{posts.length}</small></a>
+        <a href="/feed/about" class:list={{ selected: active === 'about' }} aria-current={active === 'about' ? 'page' : undefined}><Icon name="user" size={16} /><span>About the author</span></a>
+        <a href="/blog"><Icon name="briefcase" size={16} /><span>Long-form writing</span><span aria-hidden="true">-&gt;</span></a>
+      </nav>
+      <section class="reader-subscribe">
+        <h2>A quieter way to keep up.</h2><p>New ideas, straight to your reader. At your own pace.</p><a href="/feed/rss.xml">subscribe via rss <Icon name="arrow" size={14} /></a>
+      </section>
+      <p class="reader-sidebar-bottom">{posts.length} entries · {linkCount} with links · one curious engineer.</p>
+    </aside>
+    <div id="content" class="reader-main"><slot /></div>
+  </div>
+</BaseLayout>

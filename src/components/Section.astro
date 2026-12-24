@@ -3,15 +3,17 @@ interface Props {
   id?: string;
   title: string;
   subtitle?: string;
+  eyebrow?: string;
   className?: string;
 }
 
-const { id, title, subtitle, className } = Astro.props;
+const { id, title, subtitle, eyebrow, className } = Astro.props;
 ---
 
 <section class={["section", className].filter(Boolean).join(" ")} id={id}>
   <header class="section-header">
     <div class="section-heading">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h2 class="section-title">{title}</h2>
       {subtitle && <p class="section-subtitle">{subtitle}</p>}
     </div>

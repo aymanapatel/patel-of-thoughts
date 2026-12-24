@@ -1,0 +1,22 @@
+---
+// Must be rendered as a direct child of the `[data-terminal]` element. It runs
+// before first paint so pending lines are hidden without a flash of content.
+---
+
+<script is:inline>
+  (function () {
+    var terminal = document.currentScript.parentElement;
+    var key = "terminal-intro-played:" + (terminal.getAttribute("data-terminal") || "default");
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (sessionStorage.getItem(key)) return;
+    } catch (e) {
+      return;
+    }
+    terminal.setAttribute("data-anim", "pending");
+    // Never leave the terminal blank if the animation script fails to load.
+    setTimeout(function () {
+      if (terminal.getAttribute("data-anim") === "pending") terminal.removeAttribute("data-anim");
+    }, 2500);
+  })();
+</script>

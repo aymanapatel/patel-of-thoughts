@@ -1,0 +1,258 @@
+{
+  "name": "Ayman Arif Patel",
+  "headline": "Senior Full Stack Engineer | Java, Spring Boot, React, TypeScript | Ex-Mastercard | MSc Queen Mary University of London | AI fellowship at Nebius",
+  "pronouns": "He/Him",
+  "location": "United Kingdom",
+  "followers": "5,619",
+  "connections": "500+",
+  "url": "https://www.linkedin.com/in/aymanapatel/",
+  "capturedAt": "9 December 2026",
+  "about": "Software Engineer | ex-Mastercard | M.S. Computer Science at Queen Mary University of London 🇬🇧 | Bachelors at SVNIT, Surat, India 🇮🇳\n👨‍💻 Senior full-stack engineer, with 6 years at Mastercard building products for the payment and customer onboarding team. MSc in Advanced Computer Science at Queen Mary University of London and an AI engineering fellowship at Nebius Academy.\n🏗️ At Mastercard I led the customer onboarding platform's microfrontend architecture. I designed and built its micro frontend architecture from scratch, so each part of the UI could be developed and deployed on its own, and wrote a white paper on it that was published with CTO recognition. I also built resilient backend APIs for the franchise legal and customer onboarding platforms, owned deployments, wrote tests on all layers of the stack, and handled production bug triage across the software stack.\n🛠️ Stack: React, TypeScript, Redux, Java, Spring Boot, Hibernate, PostgreSQL and Oracle, plus AWS, Jenkins and Webpack.\n🤝 I partner closely with Product and UX, supercharge development with AI by keeping architecture and deliberate thought first without AI slop creeping.\nI'm looking for Senior Engineering roles (Backend, Full-stack, AI Engineering).\n✍️ I also write a small blog about all layers of software engineering with learnings for new technologies, bugs I have fixed and much more https://aymanace2049.hashnode.dev/",
+  "topSkills": [
+    "Java",
+    "Spring Boot",
+    "React.js",
+    "TypeScript",
+    "Micro Frontends"
+  ],
+  "photo": "/images/linkedin/3eef249373df598c21.jpg",
+  "cover": "/images/linkedin/a8e6a33c106a6b85a7.jpg",
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "dates": "Feb 2023 - Aug 2025 · 2 yrs 7 mos",
+      "description": "On-site Lead and build application for onboarding products into Mastercard. Was part of team that helped decrease onboarding time external customers from months to less than a week. Job roles: 1. Lead UI project along with deployment, custom Webpack configs and Playwright scripts 2. Led orchestratration of Microfrontends for Customer Onboarding platform. Also write white paper that was published with CTO recognition. 3. Create Robust APIs for integrating different microservices. 4. Help create complex Mixpanel dashboards for tracking KPIs for product management. 5. Help drive revenue by integrating Payment flows in Customer Onboarding. 6. Mentor juniors and interns to come upto speed with tools and coding practices. 7. Be active participant in Special Interest Groups to help share learnings with the whole developer ecosystem at MasterCard \nPlaywright , Webpack and +14 skills"
+    },
+    {
+      "title": "Software Development Engineer II",
+      "dates": "Feb 2022 - Mar 2023 · 1 yr 2 mos",
+      "description": "Develop applications for backend as well as frontend. Follow TDD methodology for writing Code. Work with Product and UX to develop new features. Ownership of UI application. Technology used: - Backend 1. Spring Boot 2. Hibernate/JPA ORM 3. JUnit and Mockito 4. Oracle and Postgres 5. Gradle and Maven 6. Camunda for Workflow engine - Frontend 1. React 2. Redux 3. Jest and React Testing Library 4. Nginx 5. Webpack - Infrastructure: Pivotal Cloud Foundary(PCF), buildpacks, Jenkins \nCypress, Oracle Database and +2 skills"
+    },
+    {
+      "title": "Software Developer Engineer I",
+      "dates": "Jul 2019 - Feb 2022 · 2 yrs 8 mos",
+      "description": "Develop applications for backend as well as frontend. Follow TDD methodology for writing Code. Technology used: - Backend 1. Spring Boot 2. Hibernate/JPA ORM 3. JUnit and Mockito 4. Oracle and Postgres 5. Gradle and Maven 6. Camunda for Workflow engine - Frontend 1. React 2. Redux 3. Jest and React Testing Library 4. Nginx 5. Webpack - Infrastructure: Pivotal Cloud Foundary(PCF), buildpacks, Jenkins"
+    }
+  ],
+  "mastercardLogo": "/images/linkedin/ff5c10f94a9a0b8ce9.jpg",
+  "internship": "Mastercard · Internship\nMay 2018 - Jul 2018 · 3 mos\nWorked on Image Processing Microservice for Card Image generation.\nTechnology used:\n1. Spring Boot 2.0 and Spring Framework 5.\n2. JUnit for Unit test\n3. Imagemagick for image processing",
+  "acm": "ACM, Association for Computing Machinery\nJul 2016 - Apr 2017 · 10 mos",
+  "education": [
+    {
+      "name": "Queen Mary University of London",
+      "degree": "Advanced Computer Science , Computer Science",
+      "dates": "Sep 2025 – Oct 2026",
+      "description": "Grade: 2:1\nMasters in computer science with specialization in Software + Data Engineering Stream\nModules\n- Machine Learning\n- Functional Programming in Haskell\n- Semi Structured Data Engineering\n- Logic in Computer Science\n- Security and Authentication\n- Bayesian Decision and Risk Analysis\n- Interactive Systems Design\n- Data Analytics",
+      "logo": "/images/linkedin/d3051efd504a0756e7.jpg"
+    },
+    {
+      "name": "Nebius Academy",
+      "degree": "AI fellowship, Artificial Intelligence",
+      "dates": "Mar 2026 – Jul 2026",
+      "description": "- Module 1 — AI Agent\n- Module 2 — LLM Architectures\n- Module 3 — MLOps\n- Module 4 — Performance Engineering\n- Module 5 — LLM Post-Training",
+      "logo": "/images/linkedin/3982795d896013d090.jpg"
+    },
+    {
+      "name": "National Institute of Technology Surat",
+      "degree": "Bachelor of Technology - BTech, Computer Engineering",
+      "dates": "2015 – 2019",
+      "description": "",
+      "logo": "/images/linkedin/d91305b862ec9cfdd2.jpg"
+    },
+    {
+      "name": "International Indian School, Dammam",
+      "degree": "High School Diploma",
+      "dates": "Apr 2003 – Mar 2015",
+      "description": "",
+      "logo": "/images/linkedin/5ed5c5d5899d4d74d6.jpg"
+    },
+    {
+      "name": "Nebius Academy",
+      "degree": "AI Fellowship",
+      "dates": "",
+      "description": "",
+      "logo": "/images/linkedin/3982795d896013d090.jpg"
+    }
+  ],
+  "skills": [
+    "Java",
+    "Spring Boot",
+    "React.js",
+    "TypeScript",
+    "Micro Frontends",
+    "Systems Design",
+    "Test-Driven Development",
+    "Webpack",
+    "REST APIs",
+    "Full-Stack Development",
+    "Microservices",
+    "Redux.js",
+    "MLOps",
+    "Fine Tuning",
+    "Trasnformer Architecture",
+    "Artificial Neural Networks",
+    "LoRA",
+    "Artificial Intelligence (AI)",
+    "Neural Networks",
+    "Large Language Models (LLM)",
+    "Inference",
+    "CUDA",
+    "Machine Learning",
+    "Data Analysis",
+    "Databases",
+    "Bayesian inference",
+    "Information Security",
+    "Interaction Design",
+    "Functional Programming",
+    "Oracle Database",
+    "Cypress",
+    "Playwright",
+    "PostgreSQL",
+    "Microfrontend",
+    "Hibernate",
+    "Apache Kafka",
+    "a11y",
+    "NoSQL",
+    "Data Science",
+    "Node.js",
+    "Figma (Software)",
+    "Spring MVC",
+    "SQL",
+    "JavaScript",
+    "Representational State Transfer (REST)",
+    "Jenkins",
+    "Python (Programming Language)",
+    "Jakarta EE",
+    "Go (Programming Language)",
+    "DevOps",
+    "Spring Framework",
+    "Java Concurrency",
+    "Cypress.io",
+    "GraphQL",
+    "Web Application Security",
+    "Serverless Computing"
+  ],
+  "certifications": [
+    {
+      "title": "Performance Engineering – Course Passed Badge",
+      "issuer": "Nebius Academy",
+      "date": "Issued Jul 2026"
+    },
+    {
+      "title": "MLOps – Course Passed Badge",
+      "issuer": "Nebius Academy",
+      "date": "Issued Jul 2026"
+    },
+    {
+      "title": "LLM Architectures – Course Passed Badge",
+      "issuer": "Nebius Academy",
+      "date": "Issued Jun 2026"
+    },
+    {
+      "title": "AI Agents – Course Passed",
+      "issuer": "Nebius Academy",
+      "date": "Issued Jun 2026"
+    },
+    {
+      "title": "Serverless Cloud Computing: Concepts, Platforms, and Services",
+      "issuer": "LinkedIn",
+      "date": "Issued Oct 2025"
+    },
+    {
+      "title": "Dynamic Application Security Testing (DAST)",
+      "issuer": "LinkedIn",
+      "date": "Issued Sep 2022"
+    },
+    {
+      "title": "GraphQL: The Documentary",
+      "issuer": "LinkedIn",
+      "date": "Issued Aug 2022"
+    },
+    {
+      "title": "End-to-End JavaScript Testing with Cypress.io",
+      "issuer": "LinkedIn",
+      "date": "Issued Aug 2022"
+    },
+    {
+      "title": "Figma for UX Design",
+      "issuer": "LinkedIn",
+      "date": "Issued Aug 2022"
+    },
+    {
+      "title": "Java Concurrency Troubleshooting: Latency and Throughput",
+      "issuer": "LinkedIn",
+      "date": "Issued Feb 2021"
+    },
+    {
+      "title": "Learning Jenkins",
+      "issuer": "LinkedIn",
+      "date": "Issued Jan 2020"
+    },
+    {
+      "title": "Principles of Reactive Architecture",
+      "issuer": "IBM",
+      "date": "Issued Nov 2019"
+    },
+    {
+      "title": "Learning Chef",
+      "issuer": "LinkedIn",
+      "date": "Issued Oct 2019"
+    },
+    {
+      "title": "Programming Foundations: APIs and Web Services",
+      "issuer": "LinkedIn",
+      "date": "Issued Aug 2019"
+    }
+  ],
+  "recommendations": [
+    {
+      "name": "Pooja Jadhav",
+      "headline": "Senior Software Engineer at Mastercard",
+      "context": "August 18, 2025, Ayman was senior to Pooja but didn’t manage Pooja directly",
+      "text": "I’ve had the privilege of working with Ayman for the past 3 years and he truly impresses me every day with his talent and technical skills.\nAyman excels at designing and improving user interfaces—everything he works on is intuitive, functional, and visually appealing. When I run into a challenge or question, he’s the first person I go to. He takes the time to explain solutions clearly and always helps with patience and kindness.\nWhat makes Ayman stand out even more is his supportive nature. He’s generous with his knowledge, helps mentor teammates, and brings a positive, can-do spirit to our team.\nIn short: Ayman is exceptionally skilled, dependable, and a wonderful person to work with. Any team would be lucky to have him.",
+      "photo": "/people/pooja.jpeg"
+    },
+    {
+      "name": "Kiran Baldaniya",
+      "headline": "Software Engineer II at MasterCard",
+      "context": "August 15, 2025, Kiran worked with Ayman on the same team",
+      "text": "It's a great opportunity to work with someone like Ayman, who is a phenomenal full-stack engineer in the truest sense of the term. My very first interaction with him was when he interviewed me for my role at Mastercard, and his technical acumen left a lasting impression even then.\nAs a teammate, I had the privilege of seeing his skills firsthand. While his exceptional talent in frontend development was evident in the complex UIs he masterfully built, his profound expertise in backend systems is what truly sets him apart. Ayman isn't just a developer who uses tools; he's a true technologist who delves deep into their internals. His keen interest and deep-dive knowledge into databases, especially PostgreSQL, were truly inspiring.\nAyman's passion for technology extends beyond his daily tasks, which is clear to anyone who has read his insightful technical blogs. His insatiable curiosity was infectious and he was always willing to share his knowledge, making him a fantastic mentor. I learned an immense amount from him. Any team would be incredibly fortunate to have a dedicated and deeply knowledgeable engineer like Ayman. He has my highest recommendation.",
+      "photo": "/people/kiran.jpeg"
+    },
+    {
+      "name": "Shubhi Kharya",
+      "headline": "Senior Software Engineer at Mastercard",
+      "context": "August 4, 2025, Shubhi worked with Ayman on the same team",
+      "text": "I’ve worked closely with Ayman and have consistently been impressed by his exceptional backend development skills. While he’s a highly capable frontend developer, his contributions on the backend have been equally impactful- bringing robustness, scalability, and innovation to our product architecture. He’s always ahead of the curve, staying updated with the latest technologies and tools, and seamlessly integrating them into our workflows. Beyond project-level contributions, Ayman has made a significant mark at the organizational level through active participation in various SIGs and has earned multiple recognitions for his efforts. His productivity is unmatched- every day brings meaningful progress, and his collaborative spirit makes him a go-to teammate. Always ready to help and share knowledge, Ayman embodies the qualities of a true full-stack engineer and an invaluable team player.",
+      "photo": null
+    },
+    {
+      "name": "Hilwan Idrus",
+      "headline": "Tech Lead at Mastercard (US) 🔴🟠 AI Engineer & SaaS Builder | LLM, RAG, MCP, Payment Gateway, Privacy-First Systems 🤖 3 live SaaS ($15.6k ARR) 👨‍💻 ex-Captain, Singapore Everest Team 🏔️",
+      "context": "August 1, 2025, Hilwan was senior to Ayman but didn’t manage Ayman directly",
+      "text": "I’ve had the pleasure of working alongside Ayman Arif at Mastercard, where he was one of the most engaged consumers of the Connect UI Kit that I manage. Although we’re from different teams, Ayman consistently stood out for his initiative and collaboration. He not only surfaced issues and helped debug problems encountered with the kit, but also contributed fixes and improvements directly. This shows both his technical skill and strong sense of ownership.\nBeyond that, Ayman is an active voice in the Frontend Software Engineering Guild. He regularly brings fresh ideas, explores modern tooling and frontend standards, and constantly looks for ways to push the envelope. He’s also been experimenting with how AI can be meaningfully integrated into frontend workflows to improve productivity.\nAyman is someone I would confidently recommend for any role that requires deep frontend expertise, a forward-looking mindset, and a strong drive to keep learning and improving.",
+      "photo": "/people/hilwan.jpeg"
+    },
+    {
+      "name": "Suryanarayana Tadala",
+      "headline": "Seasoned Engineering Leader Building Great Customer Experiences | Digital & Business Transformation",
+      "context": "July 30, 2025, Suryanarayana managed Ayman directly",
+      "text": "I had the opportunity to lead Ayman Patel while he was part of the Franchise Engineering team, and I can say he is among the most technically skilled and reliable engineers I’ve worked with. After moving into the Senior Software Engineer role in the Technology team, Ayman has continued to show strong abilities in system design, clean code, and building scalable architectures.\nBeyond his technical strengths, Ayman stands out for his collaborative approach. He mentors developers, leads integrations, and helps resolve critical UI issues with clarity and dedication.\nIf you need someone who combines technical expertise with a strong sense of ownership and teamwork, Ayman is a great choice. I look forward to seeing his ongoing contributions in technology.",
+      "photo": null
+    },
+    {
+      "name": "Priti Damle",
+      "headline": "Vice President at Mastercard",
+      "context": "April 8, 2025, Priti managed Ayman directly",
+      "text": "I have had the opportunity to work with Ayman Patel at MC for more than a year. Throughout this period, he has consistently impressed me with his exceptional problem-solving abilities, collaborative spirit, and outstanding technical skills, particularly in Java, Springboot & React. Ayman is extremely hardworking, a quick learner, and has always demonstrated a sense of urgency and ownership by stepping up beyond the call of duty. His ability to find creative solutions to tackle complex challenges and devise innovative strategies is truly remarkable. In addition to his technical expertise, Ayman is an excellent collaborator, consistently willing to share knowledge and support their team members. His positive attitude and readiness to assist others make him an invaluable asset to any team.\nIt was an absolute pleasure to have Ayman as part of my team.",
+      "photo": "/people/priti.jpeg"
+    },
+    {
+      "name": "Aishwarya Mundley",
+      "headline": "SDE-2 @Mastercard | MSCS @Georgia Tech | Gold medalist @MSU CSE",
+      "context": "October 28, 2024, Ayman was senior to Aishwarya but didn’t manage Aishwarya directly",
+      "text": "I am pleased to recommend Ayman for his exceptional contributions to our organization. Although we work in different teams, he consistently goes out of his way to assist with queries related to React and backend development. Ayman has a remarkable ability to explain complex technical concepts in an accessible manner, making him a go-to person for many of us. His passion for database systems and technology in general is evident through his insightful discussions and writings on various tech topics. Ayman is truly an asset to our organization.",
+      "photo": "/people/aishwarya.jpeg"
+    }
+  ]
+}

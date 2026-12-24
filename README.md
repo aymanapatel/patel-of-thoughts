@@ -77,15 +77,15 @@ Your content here...
 
 ### Frontmatter Fields
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `title` | ✅ | string | Post title |
-| `description` | ✅ | string | Brief summary for SEO and listings |
-| `date` | ✅ | date | Publication date (ISO format) |
-| `tags` | ❌ | string[] | Array of tags for categorization |
-| `draft` | ❌ | boolean | Hide post in production (default: false) |
-| `updated` | ❌ | date | Last updated date |
-| `heroImage` | ❌ | string | Header image URL |
+| Field         | Required | Type     | Description                              |
+| ------------- | -------- | -------- | ---------------------------------------- |
+| `title`       | ✅       | string   | Post title                               |
+| `description` | ✅       | string   | Brief summary for SEO and listings       |
+| `date`        | ✅       | date     | Publication date (ISO format)            |
+| `tags`        | ❌       | string[] | Array of tags for categorization         |
+| `draft`       | ❌       | boolean  | Hide post in production (default: false) |
+| `updated`     | ❌       | date     | Last updated date                        |
+| `heroImage`   | ❌       | string   | Header image URL                         |
 
 ## 🎨 Using Components
 
@@ -106,6 +106,7 @@ Your text will wrap around the image on desktop and stack on mobile.
 ```
 
 **Props:**
+
 - `src` (required): Image URL
 - `alt` (required): Alt text
 - `side`: `"left"` or `"right"` (default: `"left"`)
@@ -129,6 +130,7 @@ Add several paragraphs here to see the sticky effect...
 ```
 
 **Props:**
+
 - `src` (required): Media URL
 - `alt` (required): Alt text
 - `type`: `"video"` or `"gif"` (default: `"video"`)
@@ -239,6 +241,7 @@ yourdomain.com {
 ### Other Platforms
 
 The static build works with any static hosting:
+
 - Netlify
 - Vercel
 - GitHub Pages
@@ -298,8 +301,6 @@ The blog includes two example posts:
 
 View them after running `npm run dev`!
 
-
-
 ## 📄 License
 
 MIT - Use this however you'd like!
@@ -307,3 +308,20 @@ MIT - Use this however you'd like!
 ---
 
 Built with ❤️ using Astro, MDX, and React.
+
+## Personal feed
+
+- `/feed` is a personal feed reader with full posts, destination links, photos, search, media filters, and chronological sorting.
+- `/feed#all` renders every entry without pagination; search and filters still apply.
+- `/feed/about` presents the author’s background in an editorial layout.
+- `/feed/rss.xml` contains all 204 entries with full text and locally hosted images. Publication dates are included only when an exact date was captured.
+- `/feed/posts.json` provides the normalized post archive.
+- Previous `/linkedin`, `/linkedin/posts`, and `/linkedin/profile` links redirect to the corresponding feed pages, preserving search queries and post anchors. `/linkedin/posts.json` remains available for compatibility.
+
+The site uses Patel of Thought’s own feed-reader branding. LinkedIn appears only as a source or external destination. Site navigation calls this section “Feed.”
+
+The existing snapshot was captured on 9 December 2026. Data lives in `src/data/linkedin/`; 245 locally saved profile, organization, and post images live in `public/images/linkedin/`. One unavailable source image was omitted. Video playback stays at the original source. Relative dates remain offsets from the original capture date. Original post permalinks are available for 36 entries; other source links open the original activity feed.
+
+`scripts/import-linkedin.py` normalizes saved captures and optionally downloads their images. Raw signed-in captures stay outside the repository. The optional `LinkedinSummary/Linkedin.md` archive supplies additional dates and source permalinks. This redesign changes presentation and does not collect any new data.
+
+All 168 short links have been expanded to their original destination URLs, including five expired links recovered from saved certificate previews. `scripts/resolve-linkedin-links.py` maintains the reusable mapping in `src/data/linkedin/link-destinations.json`. Full post and quoted-post text appears by default; reactions and bookmarks are omitted.

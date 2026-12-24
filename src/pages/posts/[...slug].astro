@@ -1,18 +1,18 @@
 ---
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import BaseLayout from "../../components/BaseLayout.astro";
-import TableOfContents from "../../components/TableOfContents";
-import ReadingProgress from "../../components/ReadingProgress";
-import "../../../src/styles/prose.css";
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import TableOfContentsSidebar from '../../components/TableOfContentsSidebar.astro';
+import ReadingProgress from '../../components/ReadingProgress';
+import '../../../src/styles/prose.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => {
+  const posts = await getCollection('posts', ({ data }) => {
     return !data.draft;
   });
   return posts.map((post) => {
     // Strip folder structure from slug, keep only filename
-    const slug = post.slug.split("/").pop() || post.slug;
+    const slug = post.slug.split('/').pop() || post.slug;
     return {
       params: { slug },
       props: { post },
@@ -21,23 +21,24 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  post: CollectionEntry<"posts">;
+  post: CollectionEntry<'posts'>;
 }
 
 const { post } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await post.render();
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
 }
 
-const site_url = import.meta.env.PUBLIC_SITE_URL || "https://patelofthought.com";
-const site_origin = site_url.replace(/\/$/, "");
-const ogSlug = post.slug.split("/").pop() || post.slug;
+const site_url =
+  import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const site_origin = site_url.replace(/\/$/, '');
+const ogSlug = post.slug.split('/').pop() || post.slug;
 const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
 ---
 
@@ -52,23 +53,16 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
     <div class="post-layout">
       <div class="post-main">
         <header class="post-header">
-          <h1 class="post-title">{post.data.title}</h1>
-
           <div class="post-metadata">
-            <time
-              datetime={post.data.date.toISOString()}
-              class="text-secondary"
-            >
+            <time datetime={post.data.date.toISOString()}>
               {formatDate(post.data.date)}
             </time>
 
             {
               remarkPluginFrontmatter?.minutesRead && (
                 <>
-                  <span class="text-secondary">•</span>
-                  <span class="text-secondary">
-                    {remarkPluginFrontmatter.minutesRead}
-                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{remarkPluginFrontmatter.minutesRead}</span>
                 </>
               )
             }
@@ -76,24 +70,27 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
             {
               post.data.updated && (
                 <>
-                  <span class="text-secondary">•</span>
-                  <span
-                    class="text-secondary"
-                    title={`Updated ${formatDate(post.data.updated)}`}
-                  >
-                    Updated {formatDate(post.data.updated)}
+                  <span aria-hidden="true">·</span>
+                  <span title={`Updated ${formatDate(post.data.updated)}`}>
+                    updated {formatDate(post.data.updated)}
                   </span>
                 </>
               )
             }
           </div>
 
+          <h1 class="post-title">{post.data.title}</h1>
+
+          {post.data.description && (
+            <p class="post-lede">{post.data.description}</p>
+          )}
+
           {
             post.data.tags.length > 0 && (
-              <div class="post-tags">
+              <div class="hashtags post-tags">
                 {post.data.tags.map((tag) => (
-                  <a href={`/tags/${tag}`} class="tag" data-ph-tag={tag}>
-                    {tag}
+                  <a href={`/tags/${tag}`} data-ph-tag={tag}>
+                    #{tag}
                   </a>
                 ))}
               </div>
@@ -126,13 +123,7 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
         </div>
       </div>
 
-      {
-        headings.length > 0 && (
-          <aside class="post-sidebar">
-            <TableOfContents headings={headings} client:load />
-          </aside>
-        )
-      }
+      <TableOfContentsSidebar headings={headings} />
     </div>
   </article>
 
@@ -191,6 +182,7 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
     }
 
     .post-layout {
+      padding-top: 3.5rem;
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-2xl);
@@ -208,13 +200,15 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
     }
 
     .post-header {
+      max-width: 720px;
       margin-bottom: var(--space-2xl);
     }
 
     .post-title {
-      margin-top: 0;
-      margin-bottom: var(--space-md);
-      font-size: var(--font-size-4xl);
+      margin-top: 0.75rem;
+      margin-bottom: 0.875rem;
+      font-size: clamp(1.875rem, 4vw, 2.625rem);
+      line-height: 1.15;
     }
 
     .post-metadata {
@@ -222,35 +216,21 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
       align-items: center;
       gap: var(--space-sm);
       flex-wrap: wrap;
-      font-size: var(--font-size-sm);
-      margin-bottom: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .post-lede {
+      margin: 0 0 var(--space-md);
+      font-size: var(--font-size-lg);
+      line-height: 1.6;
+      color: var(--color-text-secondary);
     }
 
     .post-tags {
-      display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+      margin-top: var(--space-md);
     }
-
-    .tag {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      font-size: var(--font-size-xs);
-      color: var(--color-text-secondary);
-      transition:
-        border-color var(--transition-fast),
-        color var(--transition-fast);
-    }
-
-    .tag:hover {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      text-decoration: none;
-    }
-
     .cover-image {
       width: 100%;
       height: auto;
@@ -263,236 +243,6 @@ const ogImage = `${site_origin}/posts/${ogSlug}/og.png`;
       height: auto;
       border-radius: var(--radius-lg);
       margin-bottom: var(--space-2xl);
-    }
-
-    .post-sidebar {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-sm);
-    }
-
-    @media (min-width: 1024px) {
-      .post-sidebar {
-        position: sticky;
-        top: 2rem;
-        align-self: start;
-        max-height: calc(100vh - 4rem);
-        overflow: visible;
-      }
-    }
-
-    /* TOC Styles */
-    :global(.toc-shell) {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-sm);
-      width: 100%;
-    }
-
-    :global(.toc) {
-      position: relative;
-      padding: var(--space-md) var(--space-lg);
-      background-color: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      width: 100%;
-      transition:
-        opacity var(--transition-fast),
-        transform var(--transition-fast),
-        max-height var(--transition-fast),
-        padding var(--transition-fast),
-        border-color var(--transition-fast),
-        background-color var(--transition-fast);
-    }
-
-    :global(.toc-shell.toc-closed .toc) {
-      opacity: 0;
-      transform: translateX(10px);
-      max-height: 0;
-      padding: 0;
-      border-width: 0;
-      margin: 0;
-      pointer-events: none;
-    }
-
-    :global(.toc-header) {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    :global(.toc-title) {
-      margin: 0;
-      font-size: var(--font-size-base);
-      font-weight: 600;
-    }
-
-    :global(.toc-panel) {
-      overflow: hidden;
-      transition:
-        opacity var(--transition-fast),
-        transform var(--transition-fast),
-        max-height var(--transition-fast);
-      opacity: 1;
-      transform: translateX(0);
-      max-height: 600px;
-    }
-
-    :global(.toc-panel.is-closed) {
-      opacity: 0;
-      transform: translateX(10px);
-      max-height: 0;
-      pointer-events: none;
-    }
-
-    :global(.toc-shell.toc-out-of-view .toc) {
-      z-index: 3;
-    }
-
-    :global(.toc-visibility-sentinel) {
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
-    }
-
-    :global(.toc-list) {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    :global(.toc-item) {
-      margin: 0;
-      padding: 0;
-    }
-
-    :global(.toc-item a) {
-      display: block;
-      padding: var(--space-xs) var(--space-sm);
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-      border-left: 2px solid transparent;
-      transition: all var(--transition-fast);
-      text-decoration: none;
-    }
-
-    :global(.toc-item a:hover) {
-      color: var(--color-text);
-      background-color: var(--color-bg);
-    }
-
-    :global(.toc-item.active a) {
-      color: var(--color-accent);
-      border-left-color: var(--color-accent);
-      background-color: var(--color-bg);
-    }
-
-    :global(.toc-depth-3) {
-      padding-left: var(--space-md);
-    }
-
-    :global(.toc-toggle) {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition:
-        background-color var(--transition-fast),
-        color var(--transition-fast),
-        border-color var(--transition-fast),
-        transform var(--transition-fast);
-    }
-
-    :global(.toc-toggle:hover),
-    :global(.toc-toggle:focus-visible) {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      background-color: var(--color-bg-secondary);
-      outline: none;
-    }
-
-    :global(.toc-toggle:focus-visible) {
-      box-shadow: 0 0 0 2px
-        color-mix(in srgb, var(--color-accent) 25%, transparent);
-    }
-
-    :global(.toc-toggle-icon) {
-      display: inline-flex;
-      transition: transform var(--transition-fast);
-    }
-
-    :global(.toc-toggle-icon.is-open) {
-      transform: rotate(90deg);
-    }
-
-    :global(.toc-toggle-floating) {
-      position: sticky;
-      bottom: 0;
-      right: 0;
-      align-self: flex-end;
-      z-index: 2;
-    }
-    @media (max-width: 1023px) {
-      .post-sidebar {
-        order: -1;
-      }
-
-      :global(.toc-shell) {
-        position: fixed;
-        bottom: var(--space-md);
-        right: var(--space-md);
-        width: auto;
-        align-items: flex-end;
-        gap: var(--space-sm);
-        z-index: 5;
-      }
-
-      :global(.toc) {
-        flex-direction: column;
-        width: min(92vw, 420px);
-        max-height: 60vh;
-        overflow: auto;
-        box-shadow: 0 10px 40px
-          color-mix(in srgb, var(--color-bg) 25%, transparent);
-      }
-
-      :global(.toc-panel) {
-        width: 100%;
-      }
-
-      :global(.toc-toggle-floating) {
-        position: static;
-        transform: none;
-        box-shadow: 0 8px 30px
-          color-mix(in srgb, var(--color-bg) 35%, transparent);
-      }
-
-      :global(.toc-shell.toc-out-of-view .toc-toggle-floating) {
-        bottom: auto;
-      }
-
-      :global(.toc-shell.toc-out-of-view .toc) {
-        position: static;
-        right: auto;
-        left: auto;
-        bottom: auto;
-        transform: none;
-        width: min(92vw, 420px);
-        max-height: 60vh;
-      }
     }
   </style>
 </BaseLayout>

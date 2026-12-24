@@ -8,14 +8,7 @@ interface Props {
   width?: string | number;
 }
 
-const {
-  src,
-  type = 'video',
-  poster,
-  alt,
-  caption,
-  width,
-} = Astro.props;
+const { src, type = 'video', poster, alt, caption, width } = Astro.props;
 
 const computedWidth =
   width === undefined

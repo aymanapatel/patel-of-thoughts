@@ -1,66 +1,71 @@
 ---
-import ThemeToggle from "./ThemeToggle";
-import CodeBlockWrapper from "./CodeBlockWrapper.astro";
-import PostHog from "./posthog.astro";
-import "../styles/global.css";
-import { profile } from "../data/profile";
-import crypto from "node:crypto";
+import ThemeToggle from './ThemeToggle';
+import CodeBlockWrapper from './CodeBlockWrapper.astro';
+import PostHog from './posthog.astro';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import crypto from 'node:crypto';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
-  navVariant?: "patel" | "me";
+  navVariant?: 'patel' | 'me';
 }
 
-const { title, description, image, navVariant = "patel" } = Astro.props;
-const site_title = navVariant === "me" ? "Ayman Patel" : "Patel of Thought";
-const site_label = navVariant === "me" ? "~/me" : site_title;
-const site_href = navVariant === "me" ? "/me" : "/";
-const site_description = navVariant === "me"
-  ? "Staff Software Engineer. Building thoughtful systems, pragmatic platforms, and tools for people who ship."
-  : "Long-form engineering notes, pragmatic systems thinking, and video walkthroughs for people who ship.";
-const site_url = import.meta.env.PUBLIC_SITE_URL || "https://patelofthought.com";
-const default_og_image = "/favicon_21_9.png";
-const site_origin = site_url.replace(/\/$/, "");
+const { title, description, image, navVariant = 'patel' } = Astro.props;
+const site_title = navVariant === 'me' ? 'Ayman Patel' : 'Patel of Thought';
+const site_label = navVariant === 'me' ? '~/me' : 'patel-of-thought';
+const site_href = navVariant === 'me' ? '/me' : '/';
+const site_description =
+  navVariant === 'me'
+    ? 'Staff Software Engineer. Building thoughtful systems, pragmatic platforms, and tools for people who ship.'
+    : 'Long-form engineering notes, pragmatic systems thinking, and video walkthroughs for people who ship.';
+const site_url =
+  import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
+const default_og_image = '/favicon_21_9.png';
+const site_origin = site_url.replace(/\/$/, '');
 const preview_image = image || default_og_image;
 
 // Robust OG image cache busting: per-build random token
-const cb = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString("hex")}`;
-const preview_image_url = preview_image.startsWith("http")
-  ? `${preview_image}${preview_image.includes("?") ? "&" : "?"}cb=${cb}`
-  : `${site_origin}${preview_image}${preview_image.includes("?") ? "&" : "?"}cb=${cb}`;
+const cb = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
+const preview_image_url = preview_image.startsWith('http')
+  ? `${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`
+  : `${site_origin}${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`;
 
-const favicon_path = "/favicon.svg";
+const favicon_path = '/favicon.svg';
 
 // Avoid redundant titles when the page title already matches the site name
-const normalized_title = title?.trim() ?? "";
-const title_text = normalized_title && normalized_title.toLowerCase() !== site_title.toLowerCase()
-  ? `${normalized_title} | ${site_title}`
-  : site_title;
+const normalized_title = title?.trim() ?? '';
+const title_text =
+  normalized_title &&
+  normalized_title.toLowerCase() !== site_title.toLowerCase()
+    ? `${normalized_title} | ${site_title}`
+    : site_title;
 
 // Canonical URL for the current page (critical for LinkedIn / X card scraping)
-const canonical_path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical_path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical_url = `${site_origin}${canonical_path}`;
 
 const navLinks =
-  navVariant === "me"
+  navVariant === 'me'
     ? [
-        { label: "Blog", href: profile.links.blog, external: false },
-        { label: "Projects", href: "/me#projects", external: false },
+        { label: 'Blog', href: profile.links.blog, external: false },
+        { label: 'Projects', href: '/me#projects', external: false },
       ]
     : [
         {
-          label: "Me",
-          href: "/me",
+          label: 'Me',
+          href: '/me',
           external: false,
         },
         {
-          label: "Blog",
+          label: 'Blog',
           href: profile.links.blog,
           external: false,
         },
       ];
+navLinks.push({ label: 'Feed', href: '/feed', external: false });
 ---
 
 <!doctype html>
@@ -97,12 +102,13 @@ const navLinks =
       document.documentElement.setAttribute("data-theme", theme);
     </script>
     <PostHog />
+    <slot name="head" />
   </head>
   <body>
     <CodeBlockWrapper>
       <header class="site-header">
         <div class="container nav">
-          <a href={site_href} class="site-title">{site_label}</a>
+          <a href={site_href} class="site-title"><span class="site-mark" aria-hidden="true">&gt;_</span> {site_label}</a>
           <nav class="nav-links">
             {navLinks.map((link) => (
               <a
@@ -110,9 +116,10 @@ const navLinks =
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noreferrer" : undefined}
               >
-                {link.label}
+                <span class="nav-prefix" aria-hidden="true">./</span>{link.label.toLowerCase()}
               </a>
             ))}
+            <a class="nav-chip" href="/me"><span class="nav-chip-dot" aria-hidden="true"></span> available</a>
             <ThemeToggle client:load />
           </nav>
         </div>
@@ -123,8 +130,14 @@ const navLinks =
       </main>
 
       <footer class="site-footer">
-        <div class="footer-container">
-          <p class="text-secondary text-small">© 2026 Ayman Patel &nbsp;|&nbsp; Powered by  <a href="https://patelofthought.com">AI (Ayman Intelligence)</a>&nbsp;|&nbsp;Built with <a href="https://astro.build">Astro</a>&nbsp;|</p>
+        <div class="container footer-container">
+          <p>© 2026 Ayman Patel · Powered by <a href="https://patelofthought.com">AI (Ayman Intelligence)</a> · Built with <a href="https://astro.build">Astro</a></p>
+          <nav class="footer-links" aria-label="Elsewhere">
+            <a href={profile.links.github} target="_blank" rel="noreferrer">github</a>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
+            <a href={profile.links.twitter} target="_blank" rel="noreferrer">x</a>
+            <a href="/rss.xml">rss</a>
+          </nav>
         </div>
       </footer>
     </CodeBlockWrapper>
@@ -145,38 +158,89 @@ const navLinks =
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-lg);
+    gap: var(--space-md);
+    height: 4rem;
   }
 
   .site-title {
-    font-size: var(--font-size-xl);
-    font-weight: 700;
-    letter-spacing: 0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  .site-mark {
+    color: var(--color-accent);
   }
 
   .site-title:hover {
     text-decoration: none;
-    color: var(--color-accent);
+    color: var(--color-text);
   }
 
   .nav-links {
     display: flex;
     align-items: center;
     gap: var(--space-lg);
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
   }
 
   .nav-links a {
     color: var(--color-text-secondary);
-    font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-sm);
+    white-space: nowrap;
   }
 
   .nav-links a:hover {
     color: var(--color-text);
+  }
+
+  .nav-links .nav-chip {
+    gap: var(--space-sm);
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+  }
+
+  .nav-links .nav-chip:hover {
+    border-color: var(--color-accent);
+  }
+
+  .nav-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5ee3a1;
+    box-shadow: 0 0 8px #5ee3a1;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links {
+      gap: var(--space-md);
+    }
+
+    .nav-links .nav-chip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-title {
+      font-size: 0.875rem;
+    }
+
+    .nav-links {
+      gap: 0.875rem;
+      font-size: 0.75rem;
+    }
+
+    .nav-prefix {
+      display: none;
+    }
   }
 
   :global(.theme-toggle) {
@@ -194,8 +258,9 @@ const navLinks =
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
   }
 
   :global(.theme-toggle:hover) {
@@ -209,14 +274,36 @@ const navLinks =
 
   .site-footer {
     margin-top: var(--space-2xl);
-    padding: var(--space-2xl) 0;
+    padding: var(--space-xl) 0;
     border-top: 1px solid var(--color-border);
-    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
   }
 
   .footer-container {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .footer-container p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.375rem;
+  }
+
+  .site-footer a {
+    color: var(--color-text-secondary);
+  }
+
+  .site-footer a:hover {
+    color: var(--color-accent);
   }
 </style>

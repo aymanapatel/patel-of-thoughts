@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import type { QmulJourneyItem } from "../data/qmul-journey";
+import { Image } from 'astro:assets';
+import type { QmulJourneyItem } from '../data/qmul-journey';
 
 interface Props extends QmulJourneyItem {
   isLast?: boolean;
@@ -13,7 +13,7 @@ const {
   summary,
   category,
   image,
-  imageAlt = "",
+  imageAlt = '',
   sourceUrl,
   isLast = false,
 } = Astro.props;

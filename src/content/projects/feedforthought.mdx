@@ -1,0 +1,27 @@
+---
+title: "Feedforthought"
+description: "A TypeScript developer news reader on Cloudflare Workers, D1, and Cron Triggers that aggregates 300+ engineering feeds with release tracking, security advisories, and a built-in MCP server."
+date: 2026-12-23
+tags: ["typescript", "cloudflare", "developer-tools"]
+cover: "/images/feedforthought.jpg"
+showcase: true
+current: true
+role: "Creator"
+stack: ["TypeScript", "Cloudflare Workers", "D1", "Cron Triggers"]
+github: "https://github.com/aymanapatel/feedforthought"
+live: "https://www.feedforthought.tech/"
+---
+
+## Overview
+
+**Feedforthought** is a TypeScript developer news reader on Cloudflare Workers, D1, and Cron Triggers. It aggregates 300+ engineering feeds and surfaces release tracking, security advisories, RSS/Atom syndication, optional OpenRouter summaries, and a built-in MCP server.
+
+The reader works without API keys. Optional summaries use OpenRouter’s free models. Choose Newspaper, Encarta, or Terminal from the masthead; search with Cmd/Ctrl+K. Reading style, dark mode, and saved articles stay in the browser.
+
+## Highlights
+
+- **Source catalogue**: Independently assembled fallback of 309 engineering feeds, with health tracking, backoff, and a `/sources` monitor.
+- **Release radar and security watch**: GitHub releases and advisories sit alongside news, including CVE/GHSA/JEP identifiers.
+- **Syndication**: `/rss.xml` and `/atom.xml` publish the latest 20 items.
+- **Optional OpenRouter summaries**: A half-hourly job can summarize items when `OPENROUTER_API_KEY` is set; missing keys leave the publisher excerpt in place.
+- **Built-in MCP server**: Stateless Streamable HTTP at `/mcp`, with tools for latest news, search, story clusters, release radar, sources, and security advisories.

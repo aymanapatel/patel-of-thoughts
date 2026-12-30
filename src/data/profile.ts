@@ -64,10 +64,26 @@ export const profile: Profile = {
     {
       company: 'Mastercard',
       title: 'Senior Software Engineer',
-      start: '2019',
+      start: '2024',
       end: '2025',
       description:
         'Led the micro frontend architecture for the customer onboarding platform, and wrote a white paper on it that was published with CTO recognition. Built resilient Spring Boot APIs for the franchise legal and customer onboarding platforms, with full-stack ownership across frontend, backend, DevOps, and production issue triage.',
+    },
+    {
+      company: 'Mastercard',
+      title: 'Software Engineer II',
+      start: '2022',
+      end: '2024',
+      description:
+        'Built greenfield web applications with React, TypeScript, Java and Spring. Set up unit, integration and end-to-end testing that reached 95% coverage, and cut the end-to-end test suite in CI from 8 hours to 3.',
+    },
+    {
+      company: 'Mastercard',
+      title: 'Software Engineer I',
+      start: '2019',
+      end: '2022',
+      description:
+        'Designed REST APIs and automated operational workflows with Camunda. Built Jenkins CI/CD pipelines and maintained a security integration for encrypted payment data.',
     },
     {
       company: 'Mastercard',
@@ -97,10 +113,28 @@ export const profile: Profile = {
       type: 'work' as const,
       org: 'Mastercard',
       title: 'Senior Software Engineer',
-      start: '2019',
+      start: '2024',
       end: '2025',
       description:
         'Led the micro frontend architecture for the customer onboarding platform, and wrote a white paper on it that was published with CTO recognition. Built resilient Spring Boot APIs for the franchise legal and customer onboarding platforms, with full-stack ownership across frontend, backend, DevOps, and production issue triage.',
+    },
+    {
+      type: 'work' as const,
+      org: 'Mastercard',
+      title: 'Software Engineer II',
+      start: '2022',
+      end: '2024',
+      description:
+        'Built greenfield web applications with React, TypeScript, Java and Spring. Set up unit, integration and end-to-end testing that reached 95% coverage, and cut the end-to-end test suite in CI from 8 hours to 3.',
+    },
+    {
+      type: 'work' as const,
+      org: 'Mastercard',
+      title: 'Software Engineer I',
+      start: '2019',
+      end: '2022',
+      description:
+        'Designed REST APIs and automated operational workflows with Camunda. Built Jenkins CI/CD pipelines and maintained a security integration for encrypted payment data.',
     },
     {
       type: 'work' as const,

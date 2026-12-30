@@ -14,7 +14,7 @@ export const whoamiLines: WhoamiLine[] = [
   },
   {
     tag: 'info',
-    text: '(2019–2025) 6 years at Mastercard, as a Senior Software Engineer, owning all layers of stack from design, architecture to coding and prod support.',
+    text: '(2019–2025) 6 years at Mastercard, from Software Engineer I to Senior Software Engineer, owning all layers of stack from design, architecture to coding and prod support.',
   },
   {
     tag: 'info',

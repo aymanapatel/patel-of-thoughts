@@ -84,8 +84,8 @@ small{font-size:14px}
 
 <style>
 #mc{background:var(--rail);color:#fff}
-#tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:32px}
-.tic{background:#d6efb0;color:var(--ink);border-radius:8px;padding:14px 18px 16px;border-bottom:12px solid #7fb52f;position:relative}.tic::after{content:"";position:absolute;right:16px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--rail)}.tic b{display:block;font-size:21px;line-height:1.15;margin:2px 0 4px}
+#tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:32px}
+.tic{background:#d6efb0;color:var(--ink);border-radius:8px;padding:14px 18px 16px;border-bottom:12px solid #7fb52f;position:relative}.tic::after{content:"";position:absolute;right:-9px;top:calc(50% - 3px);width:18px;height:18px;border-radius:50%;background:var(--rail)}.tic b{display:block;font-size:21px;line-height:1.15;margin:2px 0 4px}
 #scene{position:relative;z-index:3;margin-top:48px;background:#9ed8ea;overflow:hidden}
 #hills{position:absolute;left:0;top:0;height:250px;width:300%;animation:go 26s linear infinite}#hills svg{width:100%;height:100%;display:block}
 @keyframes go{to{transform:translateX(-33.333%)}}
@@ -113,7 +113,7 @@ small{font-size:14px}
 #say{margin-top:16px;font-size:clamp(19px,2vw,24px);font-weight:700;min-height:3.2em;line-height:1.3}
 </style>
 <section id="mc" data-n="Euston" data-to="hack"><div class="w"><h2>Six years on the fast line at Mastercard</h2><p class="lead">Four carriages, one for each thing I do. Passengers see the train and never the signalling that keeps it moving. I build both.</p>
-<div id="tix"><div class="tic">2015 to 2019, first ticket<b>SVNIT Surat</b>Computer Engineering degree: systems, algorithms, software design</div><div class="tic">2018, day return<b>Mastercard intern</b>Rotated across teams and shipped internal tools</div><div class="tic">2019 to 2025, season ticket<b>Senior Software Engineer</b>Customer onboarding and franchise legal platforms</div></div></div>
+<div id="tix"><div class="tic">2015 to 2019, first ticket<b>SVNIT Surat</b>Computer Engineering degree: systems, algorithms, software design</div><div class="tic">2018, day return<b>Mastercard intern</b>Rotated across teams and shipped internal tools</div><div class="tic">2019 to 2022, off-peak<b>Software Engineer I</b>REST APIs, Camunda workflows and Jenkins pipelines</div><div class="tic">2022 to 2024, railcard<b>Software Engineer II</b>React and Spring apps, with 95% test coverage</div><div class="tic">2024 to 2025, first class<b>Senior Software Engineer</b>Customer onboarding and franchise legal platforms</div></div></div>
 <div id="scene"><div id="hills"></div><div id="train"></div><div id="under"><div id="sig"></div></div></div>
 <div class="w"><p id="say" aria-live="polite">Tap a carriage to release a new version while the train is moving. Tap Break to fail the service underneath.</p>
 <div id="ctl"><button class="chip" id="mono" aria-pressed="false">Weld it into one app</button><button class="chip" id="hold" aria-pressed="false">Pause the train</button></div>

@@ -1,0 +1,7 @@
+---
+// Serves the standalone commute portfolio (index.html at the repo root) at /commute.
+import page from '../../index.html?raw';
+
+const html = page.replace(/^<!DOCTYPE html>\s*/i, '');
+---
+<Fragment set:html={html} />

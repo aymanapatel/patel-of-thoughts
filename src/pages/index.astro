@@ -4,10 +4,12 @@ import BaseLayout from '../components/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import PostRow from '../components/PostRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import YouTubeChannel from '../components/YouTubeChannel.astro';
 import TerminalIntroGuard from '../components/TerminalIntroGuard.astro';
 import { profile } from '../data/profile';
 import { testimonials } from '../data/testimonials';
 import { whoamiLines } from '../data/whoami';
+import { channel } from '../data/youtube';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -127,7 +129,12 @@ const testimonialQuote =
       </ul>
     </Section>
 
-    <Section id="projects" eyebrow="02 · projects" title="Things I've built">
+    <Section id="videos" eyebrow="02 · videos" title="On YouTube">
+      <a slot="action" href={channel.url} target="_blank" rel="noreferrer">visit the channel -&gt;</a>
+      <YouTubeChannel />
+    </Section>
+
+    <Section id="projects" eyebrow="03 · projects" title="Things I've built">
       <div class="home-projects">
         {projects.map((project) => (
           <ProjectCard
@@ -146,7 +153,7 @@ const testimonialQuote =
 
     <section class="home-about" id="about">
       <div>
-        <p class="eyebrow">03 · about</p>
+        <p class="eyebrow">04 · about</p>
         <h2>Ayman Patel</h2>
         {aboutLines.map((line) => <p class="home-about-line">{line.text}</p>)}
         <a class="home-about-link" href="/me">more about me -&gt;</a>

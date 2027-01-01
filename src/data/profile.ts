@@ -41,7 +41,7 @@ export const profile: Profile = {
   links: {
     github: 'https://github.com/aymanapatel',
     linkedin: 'https://www.linkedin.com/in/aymanapatel/',
-    youtube: 'https://www.youtube.com/@patelofthought',
+    youtube: 'https://www.youtube.com/@software.engineer.musings',
     twitter: 'https://www.x.com/ayman_alderson',
     blog: '/blog',
     hashnode: 'https://aymanace2049.hashnode.dev/',

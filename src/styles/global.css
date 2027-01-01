@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 :root {
   color-scheme: dark;
@@ -35,7 +35,9 @@
   --space-3xl: 4.5rem;
 
   --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Bricolage Grotesque", var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --font-size-xs: 0.75rem;
@@ -140,6 +142,7 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
@@ -835,36 +838,6 @@ main > article.container:first-child {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-}
-
-.connect-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-lg);
-}
-
-.connect-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  background-color: var(--color-bg-secondary);
-  color: inherit;
-  transition:
-    transform var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-.connect-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-}
-
-.connect-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-weight: 600;
-  color: var(--color-text);
 }
 
 .connect-pills {

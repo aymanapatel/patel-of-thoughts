@@ -147,6 +147,37 @@ const techStack = [
     ],
   },
 ];
+
+const connectLinks = [
+  {
+    platform: 'github',
+    name: 'GitHub',
+    note: 'Code, experiments, and open source.',
+    href: profile.links.github,
+    icon: 'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z',
+  },
+  {
+    platform: 'linkedin',
+    name: 'LinkedIn',
+    note: 'Career timeline and recommendations.',
+    href: profile.links.linkedin,
+    icon: 'M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z',
+  },
+  {
+    platform: 'youtube',
+    name: 'YouTube',
+    note: 'Video explainers on Feed for Thought.',
+    href: profile.links.youtube,
+    icon: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z',
+  },
+  {
+    platform: 'blog',
+    name: 'Blog',
+    note: 'Every post, system deep dive, and note.',
+    href: profile.links.hashnode,
+    icon: 'M5 3h10l4 4v14H5V3Zm3 6v2h8V9H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z',
+  },
+];
 ---
 
 <BaseLayout title="Ayman Patel" description="A tech platform for learners and builders." image="/og-default.png" navVariant="me">
@@ -436,62 +467,33 @@ const techStack = [
       )}
     </Section>
     <Section id="connect" title="Connect">
-      <div class="connect-grid">
-        <a class="connect-card" href={profile.links.github} target="_blank" rel="noreferrer"
-           onclick="window.posthog?.capture('connect_card_clicked', { platform: 'github' })">
-          <span class="connect-title">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.748-1.026 2.748-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z"/>
-            </svg>
-            GitHub
-          </span>
-          <p class="text-secondary">Code, experiments, and open source.</p>
-        </a>
-        <a class="connect-card" href={profile.links.linkedin} target="_blank" rel="noreferrer"
-           onclick="window.posthog?.capture('connect_card_clicked', { platform: 'linkedin' })">
-          <span class="connect-title">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5C1.11 6 0 4.88 0 3.5 0 2.12 1.11 1 2.5 1 3.87 1 4.98 2.12 4.98 3.5ZM0.5 8h4V24h-4V8Zm7.5 0h3.83v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.6c0-1.81-.03-4.14-2.52-4.14-2.53 0-2.92 1.98-2.92 4.02V24h-4V8Z"/>
-            </svg>
-            LinkedIn
-          </span>
-          <p class="text-secondary">Career timeline and recommendations.</p>
-        </a>
-        <a class="connect-card" href={profile.links.hashnode} target="_blank" rel="noreferrer"
-           onclick="window.posthog?.capture('connect_card_clicked', { platform: 'blog' })">
-          <span class="connect-title">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 5h12a4 4 0 0 1 4 4v10H8a4 4 0 0 0-4 4V5Z"></path>
-              <path d="M8 19V5"></path>
-            </svg>
-            Blog
-          </span>
-          <p class="text-secondary">Every post, system deep dive, and note.</p>
-        </a>
-        <a class="connect-card" href={profile.links.email}
-           onclick="window.posthog?.capture('connect_card_clicked', { platform: 'email' })">
-          <span class="connect-title">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 6h16v12H4z"></path>
-              <path d="m4 7 8 6 8-6"></path>
-            </svg>
-            Email
-          </span>
-          <p class="text-secondary">ayman.patel97@gmail.com</p>
-        </a>
-        <a class="connect-card" href={profile.links.cv} target="_blank" rel="noreferrer"
-           onclick="window.posthog?.capture('connect_card_clicked', { platform: 'cv' })">
-          <span class="connect-title">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M7 3h7l5 5v13H7z"></path>
-              <path d="M14 3v5h5"></path>
-              <path d="M9 13h6"></path>
-              <path d="M9 17h6"></path>
-            </svg>
-            CV
-          </span>
-          <p class="text-secondary">Resume PDF.</p>
-        </a>
+      <div class="connect">
+        <div class="connect-main">
+          <p class="connect-status"><span class="connect-dot" aria-hidden="true"></span>Open to senior full-stack roles · London</p>
+          <h3>Hiring, or just want to talk systems?</h3>
+          <p class="connect-lede">Email is the quickest way to reach me.</p>
+          <a class="connect-email" href={profile.links.email}
+             onclick="window.posthog?.capture('connect_card_clicked', { platform: 'email' })">{profile.links.email.replace("mailto:", "")}</a>
+          <a class="button ghost connect-cv" href={profile.links.cv} target="_blank" rel="noreferrer"
+             onclick="window.posthog?.capture('connect_card_clicked', { platform: 'cv' })">Open CV <span aria-hidden="true">-&gt;</span></a>
+        </div>
+        <ul class="connect-tiles">
+          {connectLinks.map((link) => (
+            <li>
+              <a class="connect-tile" href={link.href} target="_blank" rel="noreferrer" data-platform={link.platform}
+                 onclick="window.posthog?.capture('connect_card_clicked', { platform: this.dataset.platform })">
+                <span class="connect-tile-top">
+                  <span class="connect-badge">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={link.icon} /></svg>
+                  </span>
+                  <span class="connect-arrow" aria-hidden="true">-&gt;</span>
+                </span>
+                <span class="connect-name">{link.name}</span>
+                <span class="connect-note">{link.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   </div>
@@ -1188,6 +1190,193 @@ const techStack = [
     .tl-entry[data-side="right"] .tl-card-wrap,
     .tl-entry[data-side="left"] .tl-card-wrap {
       transform: none !important;
+    }
+  }
+
+  .connect {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.25rem;
+  }
+
+  .connect-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 100% 100%,
+        var(--color-accent-glow),
+        transparent 65%
+      ),
+      var(--color-bg-secondary);
+  }
+
+  .connect-status {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .connect-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #2fb777;
+  }
+
+  .connect-main h3 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    text-wrap: balance;
+  }
+
+  .connect-lede {
+    margin: 0 0 0.375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .connect-email {
+    margin-bottom: 1.75rem;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .connect-cv {
+    margin-top: auto;
+  }
+
+  .connect-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .connect-tile {
+    --brand: var(--color-text);
+    --on-brand: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .connect-tile[data-platform="linkedin"] {
+    --brand: #0a66c2;
+    --on-brand: #fff;
+  }
+
+  .connect-tile[data-platform="youtube"] {
+    --brand: #cc0000;
+    --on-brand: #fff;
+  }
+
+  .connect-tile[data-platform="blog"] {
+    --brand: #d9480f;
+    --on-brand: #fff;
+  }
+
+  .connect-tile:hover {
+    color: var(--color-text);
+    text-decoration: none;
+    border-color: var(--brand);
+    transform: translateY(-3px);
+  }
+
+  .connect-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .connect-badge {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  .connect-arrow {
+    font-family: var(--font-mono);
+    color: var(--color-text-secondary);
+    transition: transform var(--transition-fast);
+  }
+
+  .connect-tile:hover .connect-arrow {
+    transform: translateX(4px);
+  }
+
+  .connect-name {
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .connect-note {
+    margin-top: 0.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .connect {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .connect-main {
+      padding: 1.5rem;
+    }
+
+    .connect-tiles {
+      gap: 0.75rem;
+    }
+
+    .connect-tile {
+      padding: 1rem;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .connect-tiles {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .connect-tile:hover,
+    .connect-tile:hover .connect-arrow {
+      transform: none;
     }
   }
 </style>

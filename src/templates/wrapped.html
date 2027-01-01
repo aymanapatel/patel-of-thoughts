@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Ayman Patel</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta
       name="claude:search"
       content="Interactive portfolio of Ayman Patel, a full-stack and AI engineer, told as his commute from home, via Euston and London Blackfriars, to East London. Visitors follow a coloured line past a micro frontend train, a bus of playable hackathon demos, a departures board of blog posts, playable versions of two apps, a map of recommendations and an accessibility game. Transport map style CV, resume site, developer portfolio."
@@ -172,6 +174,16 @@
       letter-spacing: -0.02em;
       max-width: 19ch;
     }
+    #logo {
+      display: block;
+      width: max-content;
+      margin-bottom: clamp(20px, 3vw, 36px);
+    }
+    #logo img {
+      display: block;
+      width: clamp(170px, 18vw, 220px);
+      height: auto;
+    }
     #hero {
       display: grid;
       gap: 18px;
@@ -234,6 +246,9 @@
     </style>
     <header id="top">
       <div class="w">
+        <a id="logo" href="/" aria-label="Patel of Thought home">
+          <img src="/logo-light.png" alt="" width="481" height="114">
+        </a>
         <div id="hero">
           <h1>Ayman Patel, calling at every layer of the stack</h1>
           <div>

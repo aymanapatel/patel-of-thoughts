@@ -15,15 +15,13 @@ interface Props {
 
 const { title, description, image, navVariant = 'patel' } = Astro.props;
 const site_title = navVariant === 'me' ? 'Ayman Patel' : 'Patel of Thought';
-const site_label = navVariant === 'me' ? '~/me' : 'patel-of-thought';
-const site_href = navVariant === 'me' ? '/me' : '/';
 const site_description =
   navVariant === 'me'
     ? 'Staff Software Engineer. Building thoughtful systems, pragmatic platforms, and tools for people who ship.'
     : 'Long-form engineering notes, pragmatic systems thinking, and video walkthroughs for people who ship.';
 const site_url =
   import.meta.env.PUBLIC_SITE_URL || 'https://patelofthought.com';
-const default_og_image = '/favicon_21_9.png';
+const default_og_image = '/og-default.png';
 const site_origin = site_url.replace(/\/$/, '');
 const preview_image = image || default_og_image;
 
@@ -33,7 +31,7 @@ const preview_image_url = preview_image.startsWith('http')
   ? `${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`
   : `${site_origin}${preview_image}${preview_image.includes('?') ? '&' : '?'}cb=${cb}`;
 
-const favicon_path = '/favicon.svg';
+const favicon_path = '/favicon.png';
 
 // Avoid redundant titles when the page title already matches the site name
 const normalized_title = title?.trim() ?? '';
@@ -50,6 +48,7 @@ const canonical_url = `${site_origin}${canonical_path}`;
 const navLinks =
   navVariant === 'me'
     ? [
+        { label: 'Me', href: '/me', external: false },
         { label: 'Blog', href: profile.links.blog, external: false },
         { label: 'Projects', href: '/me#projects', external: false },
       ]
@@ -74,8 +73,8 @@ navLinks.push({ label: 'Feed', href: '/feed', external: false });
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#0b192e" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href={favicon_path} />
-    <link rel="apple-touch-icon" href="/favicon_21_9.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href={favicon_path} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title_text}</title>
@@ -108,11 +107,15 @@ navLinks.push({ label: 'Feed', href: '/feed', external: false });
     <CodeBlockWrapper>
       <header class="site-header">
         <div class="container nav">
-          <a href={site_href} class="site-title"><span class="site-mark" aria-hidden="true">&gt;_</span> {site_label}</a>
+          <a href="/" class="site-logo" aria-label="Patel of Thought home">
+            <img class="logo-on-dark" src="/logo-dark.png" alt="" width="481" height="114" />
+            <img class="logo-on-light" src="/logo-light.png" alt="" width="481" height="114" />
+          </a>
           <nav class="nav-links">
             {navLinks.map((link) => (
               <a
                 href={link.href}
+                class:list={{ "nav-wide-only": link.label === "Projects" }}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noreferrer" : undefined}
               >
@@ -162,21 +165,23 @@ navLinks.push({ label: 'Feed', href: '/feed', external: false });
     height: 4rem;
   }
 
-  .site-title {
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--color-text);
-    white-space: nowrap;
+  .site-logo {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
-  .site-mark {
-    color: var(--color-accent);
+  .site-logo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 2.875rem;
   }
 
-  .site-title:hover {
-    text-decoration: none;
-    color: var(--color-text);
+  :global([data-theme="dark"]) .site-logo .logo-on-light,
+  :global([data-theme="light"]) .site-logo .logo-on-dark {
+    display: none;
   }
 
   .nav-links {
@@ -229,11 +234,17 @@ navLinks.push({ label: 'Feed', href: '/feed', external: false });
   }
 
   @media (max-width: 480px) {
-    .site-title {
-      font-size: 0.875rem;
+    .site-logo img {
+      max-height: 2.25rem;
+    }
+
+    .nav-links .nav-wide-only {
+      display: none;
     }
 
     .nav-links {
+      flex-wrap: nowrap;
+      flex-shrink: 0;
       gap: 0.875rem;
       font-size: 0.75rem;
     }

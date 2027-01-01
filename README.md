@@ -253,7 +253,7 @@ The static build works with any static hosting:
 ```
 blog/
 ├── public/              # Static assets
-│   └── favicon.svg
+│   └── favicon.png
 ├── src/
 │   ├── components/      # Reusable components
 │   │   ├── BaseLayout.astro

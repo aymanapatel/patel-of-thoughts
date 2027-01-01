@@ -27,6 +27,11 @@ export default async function postOgImage(post) {
     path.join(root, 'public/fonts/caveat-regular.ttf'),
   );
 
+  const logo = `data:image/png;base64,${fs.readFileSync(
+    path.join(root, 'public/logo-dark.png'),
+    'base64',
+  )}`;
+
   const title = truncate(safeText(post.data.title), 80);
   const description = truncate(safeText(post.data.description || ''), 120);
   const tags = (post.data.tags || []).slice(0, 4);
@@ -125,40 +130,12 @@ export default async function postOgImage(post) {
               },
               children: [
                 {
-                  type: 'div',
+                  type: 'img',
                   props: {
-                    style: {
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      marginBottom: '30px',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            width: '10px',
-                            height: '10px',
-                            backgroundColor: '#83aaff',
-                            borderRadius: '50%',
-                          },
-                        },
-                      },
-                      {
-                        type: 'span',
-                        props: {
-                          style: {
-                            fontSize: 22,
-                            color: '#83aaff',
-                            fontFamily: 'Caveat',
-                            fontWeight: 700,
-                            letterSpacing: '0.02em',
-                          },
-                          children: 'Patel of Thought',
-                        },
-                      },
-                    ],
+                    src: logo,
+                    width: 338,
+                    height: 80,
+                    style: { marginBottom: '30px' },
                   },
                 },
                 {
